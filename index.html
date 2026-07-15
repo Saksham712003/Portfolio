@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saksham Sharma — AI Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0E13;
+      --panel: #10151C;
+      --panel-2: #141B24;
+      --line: #232D38;
+      --line-soft: #1A222C;
+      --text: #E7ECF0;
+      --text-muted: #8C99A6;
+      --text-dim: #5A6673;
+      --accent: #7C9CFF;
+      --accent-soft: rgba(124, 156, 255, 0.12);
+      --amber: #F0A860;
+      --green: #5FD9A4;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--line-soft) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+      background-size: 64px 64px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: #0A0E13;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10, 14, 19, 0.82);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    header .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse-dot 2.4s ease-in-out infinite;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      transition: color .2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+
+    @keyframes pulse-dot {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.35;
+      }
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 168px 0 96px;
+      border-bottom: 1px solid var(--line-soft);
+      position: relative;
+    }
+
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .status-line {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 28px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .status-line::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 6px var(--green);
+    }
+
+    h1.name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(40px, 5.4vw, 68px);
+      line-height: 1.03;
+      letter-spacing: -1px;
+      margin-bottom: 18px;
+    }
+
+    .role-line {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      color: var(--accent);
+      margin-bottom: 26px;
+      line-height: 1.7;
+    }
+
+    .role-line .sep {
+      color: var(--text-dim);
+      margin: 0 6px;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 28px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta div {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .hero-meta strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.5px;
+      padding: 13px 22px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      transition: all .2s ease;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0A0E13;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #93AAFF;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Hero graph */
+    .graph-panel {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .graph-panel .panel-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .graph-panel svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .node-pulse {
+      animation: node-pulse 3s ease-in-out infinite;
+    }
+
+    .node-pulse.d2 {
+      animation-delay: .6s;
+    }
+
+    .node-pulse.d3 {
+      animation-delay: 1.2s;
+    }
+
+    .node-pulse.d4 {
+      animation-delay: 1.8s;
+    }
+
+    @keyframes node-pulse {
+
+      0%,
+      100% {
+        opacity: .55;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    .flow-line {
+      stroke-dasharray: 4 5;
+      animation: flow 2.4s linear infinite;
+    }
+
+    @keyframes flow {
+      to {
+        stroke-dashoffset: -18;
+      }
+    }
+
+    /* ---------- Sections generic ---------- */
+    section {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--line-soft);
+      position: relative;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h2.section-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(28px, 3.4vw, 40px);
+      letter-spacing: -0.5px;
+      margin-bottom: 44px;
+      max-width: 640px;
+    }
+
+    /* ---------- About ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 64px;
+    }
+
+    .about-copy p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-size: 15.5px;
+      max-width: 560px;
+    }
+
+    .about-copy p strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .spec-sheet {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 13.5px;
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-row .k {
+      font-family: var(--font-mono);
+      color: var(--text-dim);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .spec-row .v {
+      color: var(--text);
+      text-align: right;
+      font-weight: 500;
+    }
+
+    /* ---------- Experience ---------- */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 6px;
+      bottom: 6px;
+      width: 1px;
+      background: var(--line);
+    }
+
+    .tl-item {
+      position: relative;
+      padding-bottom: 52px;
+    }
+
+    .tl-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -32px;
+      top: 4px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--text-dim);
+    }
+
+    .tl-item.current .tl-dot {
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(95, 217, 164, 0.14);
+    }
+
+    .tl-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tl-role {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .tl-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .tl-org {
+      color: var(--accent);
+      font-size: 14px;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+    }
+
+    .tl-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--green);
+      border: 1px solid rgba(95, 217, 164, 0.35);
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-left: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .tl-list {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      max-width: 680px;
+    }
+
+    .tl-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .tl-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--text-dim);
+    }
+
+    /* ---------- Skills ---------- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line-soft);
+      border: 1px solid var(--line-soft);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .skill-card {
+      background: var(--panel);
+      padding: 26px;
+    }
+
+    .skill-card h3 {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 12.5px;
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      transition: all .2s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ---------- Projects ---------- */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      padding: 28px;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .project-card h3 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .stack-row span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      border: 1px solid var(--line-soft);
+      padding: 4px 8px;
+      border-radius: 3px;
+    }
+
+    .project-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    /* ---------- Expertise ---------- */
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .expertise-col h4 {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .expertise-col ul li {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--line-soft);
+    }
+
+    .expertise-col ul li:last-child {
+      border-bottom: none;
+    }
+
+    /* ---------- Achievements ---------- */
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .ach-item {
+      display: flex;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid var(--line-soft);
+      border-radius: 6px;
+      background: var(--panel-2);
+    }
+
+    .ach-item .mark {
+      color: var(--green);
+      font-family: var(--font-mono);
+      flex-shrink: 0;
+    }
+
+    .ach-item p {
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    /* ---------- Education / Philosophy ---------- */
+    .edu-phil {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .edu-card,
+    .phil-card {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 30px;
+      background: var(--panel);
+    }
+
+    .edu-card h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .edu-card .sub {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .edu-card .school {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      margin-bottom: 18px;
+    }
+
+    .cgpa {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 18px;
+    }
+
+    .cgpa strong {
+      color: var(--green);
+    }
+
+    .course-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .course-tags span {
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      color: var(--text-dim);
+      border: 1px solid var(--line-soft);
+      padding: 4px 8px;
+      border-radius: 3px;
+    }
+
+    .phil-card {
+      display: flex;
+      align-items: center;
+    }
+
+    .phil-card blockquote {
+      font-family: var(--font-display);
+      font-size: 19px;
+      line-height: 1.55;
+      color: var(--text);
+      font-weight: 500;
+      position: relative;
+      padding-left: 22px;
+      border-left: 2px solid var(--accent);
+    }
+
+    /* ---------- Contact ---------- */
+    .contact-panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 56px;
+      text-align: center;
+    }
+
+    .contact-panel .eyebrow {
+      justify-content: center;
+    }
+
+    .contact-panel .eyebrow::before {
+      display: none;
+    }
+
+    .contact-panel h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .contact-panel p.lead {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .term-block {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-dim);
+      text-align: left;
+      max-width: 420px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--line-soft);
+      border-radius: 6px;
+      padding: 18px 20px;
+    }
+
+    .term-block .line {
+      margin-bottom: 6px;
+    }
+
+    .term-block .prompt {
+      color: var(--green);
+    }
+
+    .term-block .val {
+      color: var(--text);
+    }
+
+    footer {
+      padding: 28px 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    /* ---------- Reveal on scroll ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:900px) {
+      .hero .wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .expertise-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .edu-phil {
+        grid-template-columns: 1fr;
+      }
+
+      .ach-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+
+    @media (max-width:560px) {
+      .expertise-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-panel {
+        padding: 36px 22px;
+      }
+
+      .hero {
+        padding-top: 140px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="wrap">
+      <div class="logo"><span class="dot"></span> SAKSHAM.SHARMA / AI-ENGINEER</div>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="status-line">System online — accepting new opportunities</div>
+        <h1 class="name">Saksham Sharma</h1>
+        <div class="role-line">AI Engineer <span class="sep">/</span> Generative AI <span class="sep">/</span> Agentic
+          AI <span class="sep">/</span> LLM Systems <span class="sep">/</span> AI Infrastructure</div>
+        <p class="hero-desc">I build production-grade AI systems on top of large language models — agentic workflows,
+          retrieval-augmented search, voice pipelines, and the infrastructure that keeps them running at scale.</p>
+        <div class="hero-meta">
+          <div>Role<strong>AI Engineer @ Amantya Technologies</strong></div>
+          <div>Education<strong>B.Tech, AI &amp; Machine Learning</strong></div>
+          <div>Based in<strong>India</strong></div>
+        </div>
+        <div class="cta-row">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#" class="btn btn-ghost">Download Resume</a>
+          <a href="#contact" class="btn btn-ghost">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="graph-panel">
+        <div class="panel-label"><span>agent_orchestration.graph</span><span>live</span></div>
+        <svg viewBox="0 0 380 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line class="flow-line" x1="190" y1="60" x2="90" y2="140" stroke="#2A3541" stroke-width="1.5" />
+          <line class="flow-line" x1="190" y1="60" x2="190" y2="140" stroke="#2A3541" stroke-width="1.5" />
+          <line class="flow-line" x1="190" y1="60" x2="290" y2="140" stroke="#2A3541" stroke-width="1.5" />
+          <line class="flow-line" x1="90" y1="140" x2="190" y2="230" stroke="#2A3541" stroke-width="1.5" />
+          <line class="flow-line" x1="190" y1="140" x2="190" y2="230" stroke="#2A3541" stroke-width="1.5" />
+          <line class="flow-line" x1="290" y1="140" x2="190" y2="230" stroke="#2A3541" stroke-width="1.5" />
+
+          <g class="node-pulse">
+            <circle cx="190" cy="60" r="26" fill="#10151C" stroke="#7C9CFF" stroke-width="1.5" />
+            <text x="190" y="64" text-anchor="middle" fill="#E7ECF0" font-size="10"
+              font-family="JetBrains Mono">Router</text>
+          </g>
+          <g class="node-pulse d2">
+            <circle cx="90" cy="140" r="24" fill="#10151C" stroke="#5FD9A4" stroke-width="1.5" />
+            <text x="90" y="144" text-anchor="middle" fill="#E7ECF0" font-size="9.5"
+              font-family="JetBrains Mono">RAG</text>
+          </g>
+          <g class="node-pulse d3">
+            <circle cx="190" cy="140" r="24" fill="#10151C" stroke="#F0A860" stroke-width="1.5" />
+            <text x="190" y="144" text-anchor="middle" fill="#E7ECF0" font-size="9.5"
+              font-family="JetBrains Mono">Voice</text>
+          </g>
+          <g class="node-pulse d4">
+            <circle cx="290" cy="140" r="24" fill="#10151C" stroke="#7C9CFF" stroke-width="1.5" />
+            <text x="290" y="144" text-anchor="middle" fill="#E7ECF0" font-size="9"
+              font-family="JetBrains Mono">Memory</text>
+          </g>
+          <g class="node-pulse">
+            <circle cx="190" cy="230" r="28" fill="#10151C" stroke="#E7ECF0" stroke-width="1.5" />
+            <text x="190" y="228" text-anchor="middle" fill="#E7ECF0" font-size="9.5"
+              font-family="JetBrains Mono">Response</text>
+            <text x="190" y="240" text-anchor="middle" fill="#8C99A6" font-size="8"
+              font-family="JetBrains Mono">vLLM</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="eyebrow">About</div>
+      <h2 class="section-title">From telecom automation to enterprise agent platforms.</h2>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>I'm an AI Engineer who designs, builds, and ships enterprise-grade AI systems on modern generative AI
+            technology. My work spans <strong>Large Language Models</strong>, <strong>Agentic AI</strong>,
+            <strong>Retrieval-Augmented Generation</strong>, <strong>Voice AI</strong>, time series forecasting, and the
+            infrastructure that keeps all of it running in production.
+          </p>
+          <p>Over the past year I've worked on AI systems for telecom automation, multi-agent orchestration, speech
+            intelligence, and enterprise document understanding — everything from model integration and API development
+            to GPU optimization and cloud deployment.</p>
+          <p>I care about systems that hold up outside a demo: reliable, scalable, and built to deliver measurable
+            business value, not just impressive benchmarks.</p>
+        </div>
+        <div class="spec-sheet reveal">
+          <div class="spec-row"><span class="k">Current Role</span><span class="v">AI Engineer, Amantya
+              Technologies</span></div>
+          <div class="spec-row"><span class="k">Core Stack</span><span class="v">LangGraph · FastAPI · vLLM</span></div>
+          <div class="spec-row"><span class="k">Focus Areas</span><span class="v">Agentic AI · RAG · Voice AI</span>
+          </div>
+          <div class="spec-row"><span class="k">Infra</span><span class="v">Docker · Kafka · GPU Inference</span></div>
+          <div class="spec-row"><span class="k">Education</span><span class="v">B.Tech, AI &amp; ML — CGPA 8.57</span>
+          </div>
+          <div class="spec-row"><span class="k">Location</span><span class="v">India</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="eyebrow">Experience</div>
+      <h2 class="section-title">Building and deploying AI systems in production.</h2>
+      <div class="timeline">
+        <div class="tl-item current reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-head">
+            <div class="tl-role">Software Engineer — AI <span class="tl-tag">Current</span></div>
+            <div class="tl-date">June 2025 — Present</div>
+          </div>
+          <div class="tl-org">Amantya Technologies</div>
+          <ul class="tl-list">
+            <li>Built production-ready AI APIs using FastAPI and Docker.</li>
+            <li>Designed multi-agent AI systems using LangGraph.</li>
+            <li>Developed scalable Retrieval-Augmented Generation pipelines.</li>
+            <li>Built AI-powered Root Cause Analysis solutions for telecom networks.</li>
+            <li>Optimized and deployed LLMs using vLLM on GPU infrastructure.</li>
+            <li>Designed real-time AI pipelines using Kafka, Redis, ClickHouse, MongoDB, and Qdrant.</li>
+            <li>Developed time series forecasting models for telecom network prediction.</li>
+            <li>Contributed to AI-assisted migration of enterprise .NET applications.</li>
+            <li>Built a production-grade hybrid ASR correction pipeline for telecom voicebots using LoRA fine-tuned
+              T5-Base and NLP techniques.</li>
+          </ul>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-head">
+            <div class="tl-role">Data Science Intern</div>
+            <div class="tl-date">Oct 2024 — May 2025</div>
+          </div>
+          <div class="tl-org">Consint Solutions Pvt. Ltd.</div>
+          <ul class="tl-list">
+            <li>Developed multilingual document processing pipelines.</li>
+            <li>Built OCR solutions using EasyOCR and Azure AI Form Recognizer.</li>
+            <li>Applied LLMs and VLMs for intelligent document extraction.</li>
+            <li>Created data pipelines for computer vision model training.</li>
+            <li>Designed rule-based extraction systems for complex document formats.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="eyebrow">Technical Skills</div>
+      <h2 class="section-title">The stack behind the systems.</h2>
+      <div class="skills-grid reveal">
+        <div class="skill-card">
+          <h3>Programming</h3>
+          <div class="chip-row">
+            <span class="chip">Python</span><span class="chip">SQL</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Artificial Intelligence</h3>
+          <div class="chip-row">
+            <span class="chip">Generative AI</span><span class="chip">LLMs</span><span class="chip">VLMs</span>
+            <span class="chip">Agentic AI</span><span class="chip">RAG</span><span class="chip">Prompt
+              Engineering</span>
+            <span class="chip">Transformers</span><span class="chip">LoRA Fine-Tuning</span><span
+              class="chip">NLP</span>
+            <span class="chip">Deep Learning</span><span class="chip">Computer Vision</span><span class="chip">Time
+              Series Forecasting</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Frameworks &amp; Libraries</h3>
+          <div class="chip-row">
+            <span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">FastAPI</span>
+            <span class="chip">PyTorch</span><span class="chip">Hugging Face</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Databases &amp; Vector Stores</h3>
+          <div class="chip-row">
+            <span class="chip">MongoDB</span><span class="chip">MySQL</span><span class="chip">ClickHouse</span>
+            <span class="chip">Redis</span><span class="chip">Qdrant</span><span class="chip">FAISS</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Infrastructure &amp; DevOps</h3>
+          <div class="chip-row">
+            <span class="chip">Docker</span><span class="chip">Kafka</span><span class="chip">Linux</span>
+            <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">vLLM</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Model Families</h3>
+          <div class="chip-row">
+            <span class="chip">GPT</span><span class="chip">Qwen</span><span class="chip">Llama</span>
+            <span class="chip">T5</span><span class="chip">Zephyr</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="eyebrow">Featured Projects</div>
+      <h2 class="section-title">Systems shipped, not just prototyped.</h2>
+      <div class="project-grid">
+        <div class="project-card reveal">
+          <h3>Enterprise Multi-Agent AI Assistant</h3>
+          <p>A modular multi-agent platform built with LangGraph, with specialized agents for travel planning, wellness,
+            music, and research. Includes persistent conversational memory, intelligent routing, and real-time API
+            integrations, running on self-hosted Qwen models served with vLLM.</p>
+          <div class="stack-row">
+            <span>LangGraph</span><span>LangChain</span><span>FastAPI</span><span>SQLite</span><span>vLLM</span><span>Qwen</span>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <h3>Telecom Root Cause Analysis Platform</h3>
+          <p>A real-time root cause analysis system that processes telecom packet events at scale, with LLM-powered
+            reasoning layered on top to automate network issue diagnosis.</p>
+          <div class="stack-row">
+            <span>Kafka</span><span>ClickHouse</span><span>MongoDB</span><span>Redis</span><span>Qdrant</span><span>FastAPI</span><span>LLMs</span>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <h3>Hybrid ASR Correction Pipeline</h3>
+          <p>A production speech-correction pipeline for telecom voicebots, combining a LoRA fine-tuned T5 model with
+            deterministic NLP heuristics and RapidFuzz matching to improve transcription quality and intent recognition
+            while keeping inference latency low.</p>
+          <div class="stack-row">
+            <span>T5</span><span>LoRA</span><span>Hugging
+              Face</span><span>NLP</span><span>RapidFuzz</span><span>FastAPI</span>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <h3>RAG PDF Assistant</h3>
+          <p>A GPU-optimized document question-answering system with semantic chunking, FAISS vector search, and custom
+            retrieval pipelines over quantized LLMs for efficient PDF knowledge retrieval.</p>
+          <div class="stack-row">
+            <span>LangChain</span><span>FAISS</span><span>Transformers</span><span>Hugging
+              Face</span><span>FastAPI</span>
+          </div>
+        </div>
+        <div class="project-card wide reveal">
+          <h3>AI-Based ATM Accessibility System</h3>
+          <p>An accessibility-first ATM interaction system for visually impaired users, combining voice commands and
+            text-to-speech with an accessible interface to support independent banking.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="expertise">
+    <div class="wrap">
+      <div class="eyebrow">Technical Expertise</div>
+      <h2 class="section-title">Where the depth sits.</h2>
+      <div class="expertise-grid">
+        <div class="expertise-col reveal">
+          <h4>AI Engineering</h4>
+          <ul>
+            <li>Multi-Agent Systems</li>
+            <li>RAG</li>
+            <li>Prompt Engineering</li>
+            <li>LLM Deployment</li>
+            <li>Context &amp; Memory Systems</li>
+            <li>Semantic Search</li>
+            <li>Workflow Automation</li>
+          </ul>
+        </div>
+        <div class="expertise-col reveal">
+          <h4>Machine Learning</h4>
+          <ul>
+            <li>Time Series Forecasting</li>
+            <li>XGBoost</li>
+            <li>Deep Learning</li>
+            <li>NLP</li>
+            <li>Computer Vision</li>
+          </ul>
+        </div>
+        <div class="expertise-col reveal">
+          <h4>AI Infrastructure</h4>
+          <ul>
+            <li>GPU Inference</li>
+            <li>vLLM</li>
+            <li>Docker</li>
+            <li>FastAPI</li>
+            <li>Kafka</li>
+            <li>Vector Databases</li>
+            <li>REST APIs</li>
+          </ul>
+        </div>
+        <div class="expertise-col reveal">
+          <h4>Writing &amp; Sharing</h4>
+          <ul>
+            <li>LLMs &amp; Agentic AI</li>
+            <li>LangGraph</li>
+            <li>RAG &amp; FlashAttention</li>
+            <li>AI Infrastructure</li>
+            <li>Production AI Systems</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="wrap">
+      <div class="eyebrow">Achievements</div>
+      <h2 class="section-title">Impact, in short.</h2>
+      <div class="ach-grid">
+        <div class="ach-item reveal"><span class="mark">✓</span>
+          <p>Built production-ready enterprise AI applications end to end.</p>
+        </div>
+        <div class="ach-item reveal"><span class="mark">✓</span>
+          <p>Developed scalable multi-agent AI systems for real workflows.</p>
+        </div>
+        <div class="ach-item reveal"><span class="mark">✓</span>
+          <p>Designed real-time AI pipelines for telecom automation.</p>
+        </div>
+        <div class="ach-item reveal"><span class="mark">✓</span>
+          <p>Deployed optimized LLMs using vLLM on GPU infrastructure.</p>
+        </div>
+        <div class="ach-item reveal"><span class="mark">✓</span>
+          <p>Built low-latency Voice AI solutions for enterprise use.</p>
+        </div>
+        <div class="ach-item reveal"><span class="mark">✓</span>
+          <p>Contributed to enterprise software modernization with AI-assisted development.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="eyebrow">Education &amp; Philosophy</div>
+      <h2 class="section-title">Where it started, and why it matters.</h2>
+      <div class="edu-phil">
+        <div class="edu-card reveal">
+          <h3>Bachelor of Technology</h3>
+          <div class="sub">Artificial Intelligence &amp; Machine Learning</div>
+          <div class="school">Meerut Institute of Engineering and Technology</div>
+          <div class="cgpa">CGPA — <strong>8.57</strong></div>
+          <div class="course-tags">
+            <span>Machine Learning</span><span>Deep Learning</span><span>Artificial Intelligence</span>
+            <span>Data Structures &amp; Algorithms</span><span>DBMS</span><span>Computer Networks</span>
+          </div>
+        </div>
+        <div class="phil-card reveal">
+          <blockquote>“Great AI is not defined by the size of its model, but by the value it delivers in production. I
+            believe in building intelligent systems that are reliable, scalable, and solve real business problems
+            through thoughtful engineering.”</blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="border-bottom:none;">
+    <div class="wrap">
+      <div class="contact-panel reveal">
+        <div class="eyebrow">Contact</div>
+        <h2>Let's build something reliable.</h2>
+        <p class="lead">Open to AI Engineer, Applied AI Engineer, GenAI Engineer, and AI Platform roles.</p>
+        <div class="contact-links">
+          <a href="mailto:ssrajeev.sharma40@gmail.com" class="btn btn-primary">Email Me</a>
+          <a href="https://linkedin.com/in/saksham-sharma-86b745277" target="_blank" rel="noopener"
+            class="btn btn-ghost">LinkedIn</a>
+          <a href="https://github.com/Saksham712003" class="btn btn-ghost">GitHub</a>
+        </div>
+        <div class="term-block">
+          <div class="line"><span class="prompt">$</span> whoami</div>
+          <div class="line val">Saksham Sharma — AI Engineer</div>
+          <div class="line" style="margin-top:10px;"><span class="prompt">$</span> cat contact.json</div>
+          <div class="line val">{ "email": "ssrajeev.sharma40@gmail.com", "location": "India" }</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Saksham Sharma. Built with care, deployed with confidence.</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+
+    // Smooth active-state (optional, purely visual) for nav could go here.
+  </script>
+
+</body>
+
+</html>
