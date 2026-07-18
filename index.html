@@ -11,18 +11,20 @@
     rel="stylesheet">
   <style>
     :root {
-      --bg: #0A0E13;
-      --panel: #10151C;
-      --panel-2: #141B24;
-      --line: #232D38;
-      --line-soft: #1A222C;
-      --text: #E7ECF0;
-      --text-muted: #8C99A6;
-      --text-dim: #5A6673;
-      --accent: #7C9CFF;
-      --accent-soft: rgba(124, 156, 255, 0.12);
-      --amber: #F0A860;
-      --green: #5FD9A4;
+      --bg: #050505;
+      --panel: rgba(15, 17, 21, 0.6);
+      --panel-2: rgba(22, 25, 31, 0.6);
+      --line: rgba(14, 165, 233, 0.25);
+      --line-soft: rgba(14, 165, 233, 0.1);
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-dim: #475569;
+      --accent: #0EA5E9; /* Electric Blue */
+      --accent-secondary: #8B5CF6; /* Purple */
+      --accent-soft: rgba(14, 165, 233, 0.15);
+      --amber: #F59E0B;
+      --green: #10B981;
+      --agent-glow: 0 0 25px rgba(14, 165, 233, 0.3);
       --font-display: 'Space Grotesk', sans-serif;
       --font-body: 'Inter', sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
@@ -84,6 +86,22 @@
     :focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
+    }
+
+    
+    .graph-panel, .spec-sheet, .skill-card, .project-card, .ach-item, .edu-card, .phil-card, .contact-panel {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      border: 1px solid var(--line);
+    }
+    
+    .btn-primary {
+      box-shadow: 0 0 15px rgba(14, 165, 233, 0.4);
+    }
+    
+    .btn-primary:hover {
+      box-shadow: 0 0 25px rgba(14, 165, 233, 0.6);
     }
 
     /* ---------- Header ---------- */
@@ -907,10 +925,29 @@
         padding-top: 140px;
       }
     }
+  
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+  
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
   </style>
 </head>
 
 <body>
+
+  <!-- Agentic Background and Logs -->
+  <canvas id="agent-network" style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:0; pointer-events:none;"></canvas>
+  <div id="agent-logs" style="position:fixed; bottom:20px; right:20px; width:300px; background:rgba(5,5,5,0.7); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid var(--line); border-radius:8px; padding:16px; font-family:var(--font-mono); font-size:11px; color:var(--text-muted); z-index:100; max-height:160px; overflow:hidden; display:flex; flex-direction:column; gap:8px; pointer-events:none; box-shadow:var(--agent-glow);">
+    <div style="color:var(--accent); text-transform:uppercase; font-size:10px; letter-spacing:1px; border-bottom:1px solid var(--line-soft); padding-bottom:8px; margin-bottom:4px; display:flex; align-items:center; gap:6px;">
+        <span style="display:inline-block; width:6px; height:6px; background:var(--green); border-radius:50%; box-shadow:0 0 8px var(--green); animation:pulse-dot 2s infinite;"></span>
+        Agent Orchestrator // Active
+    </div>
+    <div id="log-container" style="display:flex; flex-direction:column; gap:6px;"></div>
+  </div>
+
 
   <header>
     <div class="wrap">
@@ -933,7 +970,7 @@
       <div>
         <div class="status-line">System online — accepting new opportunities</div>
         <h1 class="name">Saksham Sharma</h1>
-        <div class="role-line">AI Engineer <span class="sep">/</span> Generative AI <span class="sep">/</span> Agentic
+        <div class="role-line" style="display:inline-block; border-right: 2px solid var(--accent); padding-right: 4px; animation: blink 1s step-end infinite;">AI Engineer <span class="sep">/</span> Generative AI <span class="sep">/</span> Agentic
           AI <span class="sep">/</span> LLM Systems <span class="sep">/</span> AI Infrastructure</div>
         <p class="hero-desc">I build production-grade AI systems on top of large language models — agentic workflows,
           retrieval-augmented search, voice pipelines, and the infrastructure that keeps them running at scale.</p>
@@ -952,6 +989,16 @@
       <div class="graph-panel">
         <div class="panel-label"><span>agent_orchestration.graph</span><span>live</span></div>
         <svg viewBox="0 0 380 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
           <line class="flow-line" x1="190" y1="60" x2="90" y2="140" stroke="#2A3541" stroke-width="1.5" />
           <line class="flow-line" x1="190" y1="60" x2="190" y2="140" stroke="#2A3541" stroke-width="1.5" />
           <line class="flow-line" x1="190" y1="60" x2="290" y2="140" stroke="#2A3541" stroke-width="1.5" />
@@ -960,27 +1007,27 @@
           <line class="flow-line" x1="290" y1="140" x2="190" y2="230" stroke="#2A3541" stroke-width="1.5" />
 
           <g class="node-pulse">
-            <circle cx="190" cy="60" r="26" fill="#10151C" stroke="#7C9CFF" stroke-width="1.5" />
+            <circle cx="190" cy="60" r="26" fill="#10151C" stroke="#0EA5E9" filter="url(#glow)" stroke-width="1.5" />
             <text x="190" y="64" text-anchor="middle" fill="#E7ECF0" font-size="10"
               font-family="JetBrains Mono">Router</text>
           </g>
           <g class="node-pulse d2">
-            <circle cx="90" cy="140" r="24" fill="#10151C" stroke="#5FD9A4" stroke-width="1.5" />
+            <circle cx="90" cy="140" r="24" fill="#10151C" stroke="#10B981" filter="url(#glow)" stroke-width="1.5" />
             <text x="90" y="144" text-anchor="middle" fill="#E7ECF0" font-size="9.5"
               font-family="JetBrains Mono">RAG</text>
           </g>
           <g class="node-pulse d3">
-            <circle cx="190" cy="140" r="24" fill="#10151C" stroke="#F0A860" stroke-width="1.5" />
+            <circle cx="190" cy="140" r="24" fill="#10151C" stroke="#F59E0B" filter="url(#glow)" stroke-width="1.5" />
             <text x="190" y="144" text-anchor="middle" fill="#E7ECF0" font-size="9.5"
               font-family="JetBrains Mono">Voice</text>
           </g>
           <g class="node-pulse d4">
-            <circle cx="290" cy="140" r="24" fill="#10151C" stroke="#7C9CFF" stroke-width="1.5" />
+            <circle cx="290" cy="140" r="24" fill="#10151C" stroke="#0EA5E9" filter="url(#glow)" stroke-width="1.5" />
             <text x="290" y="144" text-anchor="middle" fill="#E7ECF0" font-size="9"
               font-family="JetBrains Mono">Memory</text>
           </g>
           <g class="node-pulse">
-            <circle cx="190" cy="230" r="28" fill="#10151C" stroke="#E7ECF0" stroke-width="1.5" />
+            <circle cx="190" cy="230" r="28" fill="#10151C" stroke="#F8FAFC" filter="url(#glow)" stroke-width="1.5" />
             <text x="190" y="228" text-anchor="middle" fill="#E7ECF0" font-size="9.5"
               font-family="JetBrains Mono">Response</text>
             <text x="190" y="240" text-anchor="middle" fill="#8C99A6" font-size="8"
@@ -1315,7 +1362,89 @@
     }, { threshold: 0.12 });
     revealEls.forEach(el => io.observe(el));
 
-    // Smooth active-state (optional, purely visual) for nav could go here.
+    
+    // Agentic Network Canvas
+    const canvas = document.getElementById('agent-network');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const particles = [];
+    for(let i = 0; i < 60; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6,
+        radius: Math.random() * 1.5 + 0.5
+      });
+    }
+
+    function drawNetwork() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = 'rgba(14, 165, 233, 0.6)';
+      ctx.strokeStyle = 'rgba(14, 165, 233, 0.15)';
+      
+      for(let i = 0; i < particles.length; i++) {
+        let p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        
+        if(p.x < 0 || p.x > width) p.vx *= -1;
+        if(p.y < 0 || p.y > height) p.vy *= -1;
+        
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+        
+        for(let j = i + 1; j < particles.length; j++) {
+          let p2 = particles[j];
+          let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if(dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawNetwork);
+    }
+    drawNetwork();
+
+    // Agent Logs Simulation
+    const logContainer = document.getElementById('log-container');
+    const logMessages = [
+      "[Router] Evaluating incoming request...",
+      "[RAG] Retrieving context from Qdrant...",
+      "[Memory] Updating conversation state...",
+      "[vLLM] Generating optimal response...",
+      "[Tool] Executing search operation...",
+      "[Voice] Transcribing audio input...",
+      "[System] Latency optimized to 34ms.",
+      "[Agent] Validating output coherence..."
+    ];
+
+    function addLog() {
+      const log = document.createElement('div');
+      log.textContent = "> " + logMessages[Math.floor(Math.random() * logMessages.length)];
+      log.style.opacity = 0;
+      log.style.animation = "fadeIn 0.3s forwards";
+      logContainer.appendChild(log);
+      
+      if(logContainer.children.length > 4) {
+        logContainer.removeChild(logContainer.firstChild);
+      }
+      
+      setTimeout(addLog, Math.random() * 2500 + 1000);
+    }
+    addLog();
+
   </script>
 
 </body>
