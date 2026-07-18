@@ -1733,6 +1733,62 @@
       }
     });
 
+    // Skill Modal Logic
+    const skillData = {
+      'python': { title: 'Python', desc: ['Extensive experience in building AI/ML models, scalable APIs, and complex backend architectures using Python.'] },
+      'mysql': { title: 'MySQL', desc: ['Relational database design, writing optimized queries, and managing structured data for production systems.'] },
+      'mongodb': { title: 'MongoDB', desc: ['NoSQL database management, document-based modeling, and scalable unstructured data storage.'] },
+      'influxdb': { title: 'InfluxDB', desc: ['High-performance time-series data storage and analytics for real-time monitoring.'] },
+      'clickhouse': { title: 'ClickHouse', desc: ['Columnar database usage for ultra-fast, large-scale analytical processing of telecom logs.'] },
+      'deep learning': { title: 'Deep Learning', desc: ['Architecting and fine-tuning deep neural networks using PyTorch for computer vision and NLP tasks.'] },
+      'generative ai': { title: 'Generative AI', desc: ['Building robust generative applications using state-of-the-art Large Language Models (LLMs).'] },
+      'nlp': { title: 'Natural Language Processing', desc: ['Information extraction, semantic search, and text analytics pipelines.'] },
+      'computer vision': { title: 'Computer Vision', desc: ['Developing object detection pipelines and visual data processing with YOLO and OCR.'] },
+      'rag': { title: 'RAG', desc: ['Designing and optimizing vector-search augmented pipelines for enterprise LLM applications using Qdrant.'] },
+      'agentic ai': { title: 'Agentic AI', desc: ['Creating autonomous agents capable of complex reasoning, planning, and tool use with LangGraph.'] },
+      'llms': { title: 'Large Language Models', desc: ['Fine-tuning, prompt engineering, and deploying frontier models like Llama, Qwen, and Mistral.'] },
+      'vlms': { title: 'Vision Language Models', desc: ['Multi-modal AI development for complex document understanding and image analysis.'] },
+      'transformers': { title: 'Transformers', desc: ['In-depth knowledge of attention mechanisms and transformer-based architectures for AI solutions.'] },
+      'pytorch': { title: 'PyTorch', desc: ['Primary deep learning framework used for custom model development and training.'] },
+      'fastapi': { title: 'FastAPI', desc: ['Building high-performance, asynchronous REST APIs for serving AI models.'] },
+      'langgraph': { title: 'LangGraph', desc: ['Designing cyclical and stateful multi-agent orchestration graphs.'] },
+      'kafka': { title: 'Apache Kafka', desc: ['Building scalable event-streaming pipelines for real-time data processing.'] },
+      'docker': { title: 'Docker', desc: ['Containerizing AI workloads for consistent and isolated deployment environments.'] },
+      'redis': { title: 'Redis', desc: ['Implementing fast caching layers and state management for web applications.'] },
+      'git': { title: 'Git', desc: ['Version control, collaborative development, and CI/CD best practices.'] },
+      'vllm': { title: 'vLLM', desc: ['High-throughput and memory-efficient LLM serving and inference optimization.'] },
+      'linux': { title: 'Linux', desc: ['Proficient in server management, shell scripting, and AI infrastructure deployment.'] }
+    };
+
+    function openSkillModal(skillId) {
+      const data = skillData[skillId.toLowerCase()];
+      if (!data) return;
+
+      modalTitle.textContent = data.title;
+      modalStack.innerHTML = '';
+      
+      modalDesc.innerHTML = '';
+      data.desc.forEach(point => {
+        const li = document.createElement('li');
+        li.textContent = point;
+        li.style.listStyle = 'none';
+        li.style.paddingLeft = '0';
+        li.style.marginLeft = '-20px';
+        modalDesc.appendChild(li);
+      });
+
+      modal.classList.add('show');
+      cursor.classList.remove('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    document.querySelectorAll('.chip').forEach(chip => {
+      chip.classList.add('hover-target');
+      chip.addEventListener('click', () => {
+        openSkillModal(chip.textContent.trim());
+      });
+    });
+
     // Theme Toggle Logic
     const themeToggle = document.getElementById('theme-toggle');
     const themeIcon = document.getElementById('theme-icon');
