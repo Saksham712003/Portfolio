@@ -1055,10 +1055,14 @@
     }
 
     /* ---------- Responsive ---------- */
-    @media (max-width:900px) {
+    @media (max-width: 900px) {
       .hero .wrap {
         grid-template-columns: 1fr;
+        text-align: center;
       }
+      .hero h1 { font-size: 42px; }
+      .hero .hero-meta { justify-content: center; }
+      .graph-panel { max-width: 100%; margin-top: 40px; }
 
       .about-grid {
         grid-template-columns: 1fr;
@@ -1077,9 +1081,44 @@
         grid-template-columns: 1fr;
       }
 
-      nav {
-        display: none;
+      header .wrap {
+        flex-direction: column;
+        height: auto;
+        padding: 16px 0;
+        gap: 12px;
       }
+      
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+      
+      .logo { margin-bottom: 8px; }
+      #agent-logs { display: none !important; }
+      
+      /* Disable custom cursor on touch devices to avoid issues */
+      #custom-cursor, #cursor-trail { display: none; }
+      .hover-target { cursor: pointer !important; }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 32px; }
+      .hero .headline { font-size: 16px; }
+      section { padding: 60px 0; }
+      .section-title { font-size: 28px; }
+      .glow-card { padding: 20px; }
+      .modal-content { padding: 24px; width: 95%; max-height: 90vh; }
+      .tl-item { padding-left: 20px; }
+      .tl-dot { left: -6px; }
+      
+      nav ul { font-size: 11px; gap: 8px; }
+      .term-block { padding: 12px; font-size: 11px; }
+      .cta-row { justify-content: center; }
+      
+      /* Fix hero meta layout */
+      .hero-meta { flex-direction: column; align-items: center; gap: 12px; }
+      .hero-meta div { text-align: center; }
     }
   </style>
 </head>
@@ -1152,7 +1191,7 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <div class="status-line">System online — accepting new opportunities</div>
+        <div class="status-line">System online</div>
         <h1 class="name">Saksham Sharma</h1>
         <div class="role-line">AI Engineer <span class="sep">/</span> Generative AI <span class="sep">/</span> Agentic
           AI <span class="sep">/</span> LLM Systems <span class="sep">/</span> AI Infrastructure</div>
@@ -1174,7 +1213,7 @@
       <div class="graph-panel glow-card hover-target">
         <div class="panel-label"><span>agent_orchestration.graph</span><span>live</span></div>
         <div id="node-info-panel"
-          style="position: absolute; bottom: 20px; left: 20px; right: 20px; background: rgba(5,5,5,0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--accent); border-radius: 6px; padding: 14px; font-family: var(--font-mono); font-size: 11.5px; opacity: 0; pointer-events: none; transition: all 0.3s ease; transform: translateY(10px); z-index: 20; box-shadow: 0 0 20px rgba(14, 165, 233, 0.15);">
+          style="position: absolute; bottom: 20px; left: 20px; right: 20px; background: var(--panel-2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 6px; padding: 14px; font-family: var(--font-mono); font-size: 11.5px; opacity: 0; pointer-events: none; transition: all 0.3s ease; transform: translateY(10px); z-index: 20; box-shadow: var(--agent-glow);">
           <div
             style="color: var(--accent); font-weight: bold; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--line-soft); padding-bottom: 6px;"
             id="node-title">Node Name</div>
@@ -1434,7 +1473,7 @@
       <div class="contact-panel glow-card reveal hover-target">
         <div class="eyebrow">Contact</div>
         <h2>Let's build something reliable.</h2>
-        <p class="lead">Open to AI Engineer, Applied AI Engineer, GenAI Engineer, and AI Platform roles.</p>
+
         <div class="contact-links">
           <a href="mailto:ssrajeev.sharma40@gmail.com" class="btn btn-primary hover-target">Email Me</a>
           <a href="https://linkedin.com/in/saksham-sharma-86b745277" target="_blank" rel="noopener"
