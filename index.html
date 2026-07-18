@@ -11,7 +11,7 @@
     rel="stylesheet">
   <style>
     :root {
-      --bg: #050505;
+      --bg: #030508;
       --panel: rgba(15, 17, 21, 0.6);
       --panel-2: rgba(22, 25, 31, 0.6);
       --line: rgba(14, 165, 233, 0.25);
@@ -19,8 +19,10 @@
       --text: #F8FAFC;
       --text-muted: #94A3B8;
       --text-dim: #475569;
-      --accent: #0EA5E9; /* Electric Blue */
-      --accent-secondary: #8B5CF6; /* Purple */
+      --accent: #0EA5E9;
+      /* Electric Blue */
+      --accent-secondary: #8B5CF6;
+      /* Purple */
       --accent-soft: rgba(14, 165, 233, 0.15);
       --amber: #F59E0B;
       --green: #10B981;
@@ -28,12 +30,81 @@
       --font-display: 'Space Grotesk', sans-serif;
       --font-body: 'Inter', sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
+      --svg-node-bg: #10151C;
+      --modal-bg: rgba(3, 5, 8, 0.85);
+      --header-bg: rgba(3, 5, 8, 0.82);
+      --btn-text: #0A0E13;
+      --card-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      --grid-line: rgba(14, 165, 233, 0.1);
+      --orb-opacity: 0.25;
+    }
+
+    [data-theme="light"] {
+      --bg: #F8FAFC;
+      --panel: rgba(255, 255, 255, 0.8);
+      --panel-2: rgba(240, 244, 248, 0.9);
+      --line: rgba(14, 165, 233, 0.35);
+      --line-soft: rgba(14, 165, 233, 0.2);
+      --text: #0F172A;
+      --text-muted: #334155;
+      --text-dim: #64748B;
+      --accent: #0284C7;
+      --accent-secondary: #6D28D9;
+      --accent-soft: rgba(2, 132, 199, 0.15);
+      --agent-glow: 0 8px 30px rgba(2, 132, 199, 0.15);
+      --svg-node-bg: #FFFFFF;
+      --modal-bg: rgba(248, 250, 252, 0.9);
+      --header-bg: rgba(248, 250, 252, 0.9);
+      --btn-text: #FFFFFF;
+      --card-shadow: 0 8px 30px rgba(2, 132, 199, 0.08);
+      --grid-line: rgba(2, 132, 199, 0.08);
+      --orb-opacity: 0.5;
+    }
+
+    /* Animated background orbs */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: -3;
+      opacity: var(--orb-opacity);
+      animation: float 20s infinite ease-in-out alternate;
+    }
+
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      background: var(--accent);
+      top: -10%;
+      left: -10%;
+    }
+
+    .orb-2 {
+      width: 500px;
+      height: 500px;
+      background: var(--accent-secondary);
+      bottom: -10%;
+      right: -10%;
+      animation-delay: -10s;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      100% {
+        transform: translate(80px, 80px) scale(1.15);
+      }
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      cursor: none;
+      /* Hide default cursor */
     }
 
     html {
@@ -46,6 +117,44 @@
       font-family: var(--font-body);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Custom Cursor */
+    #custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 99999;
+      transition: width 0.2s, height 0.2s, background-color 0.2s;
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    #custom-cursor.active {
+      width: 36px;
+      height: 36px;
+      background-color: rgba(14, 165, 233, 0.2);
+    }
+
+    #cursor-trail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 4px;
+      background-color: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 99998;
+      transition: top 0.1s ease-out, left 0.1s ease-out;
+      box-shadow: 0 0 8px var(--accent);
     }
 
     body::before {
@@ -53,15 +162,16 @@
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(var(--line-soft) 1px, transparent 1px),
-        linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
       background-size: 64px 64px;
       opacity: 0.35;
       pointer-events: none;
-      z-index: 0;
+      z-index: -2;
     }
 
-    a {
+    a,
+    button {
       color: inherit;
       text-decoration: none;
     }
@@ -88,20 +198,58 @@
       outline-offset: 3px;
     }
 
-    
-    .graph-panel, .spec-sheet, .skill-card, .project-card, .ach-item, .edu-card, .phil-card, .contact-panel {
+    /* ---------- Glowing Cards ---------- */
+    .glow-card {
+      background: var(--panel);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
       border: 1px solid var(--line);
+      border-radius: 6px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    
-    .btn-primary {
-      box-shadow: 0 0 15px rgba(14, 165, 233, 0.4);
+
+    .glow-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(14, 165, 233, 0.3), transparent 40%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.5s;
+      pointer-events: none;
+      z-index: 10;
     }
-    
-    .btn-primary:hover {
-      box-shadow: 0 0 25px rgba(14, 165, 233, 0.6);
+
+    .glow-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(14, 165, 233, 0.08), transparent 40%);
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.5s;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .glow-card:hover::before,
+    .glow-card:hover::after {
+      opacity: 1;
+    }
+
+    .glow-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
     }
 
     /* ---------- Header ---------- */
@@ -111,7 +259,7 @@
       left: 0;
       right: 0;
       z-index: 100;
-      background: rgba(10, 14, 19, 0.82);
+      background: var(--header-bg);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line-soft);
     }
@@ -158,10 +306,6 @@
 
     nav a:hover {
       color: var(--accent);
-    }
-
-    .nav-toggle {
-      display: none;
     }
 
     @keyframes pulse-dot {
@@ -226,6 +370,16 @@
       color: var(--accent);
       margin-bottom: 26px;
       line-height: 1.7;
+      display: inline-block;
+      border-right: 2px solid var(--accent);
+      padding-right: 4px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        border-color: transparent;
+      }
     }
 
     .role-line .sep {
@@ -283,14 +437,16 @@
 
     .btn-primary {
       background: var(--accent);
-      color: #0A0E13;
+      color: var(--btn-text);
       border-color: var(--accent);
       font-weight: 600;
+      box-shadow: 0 4px 15px var(--accent-soft);
     }
 
     .btn-primary:hover {
       background: #93AAFF;
       transform: translateY(-2px);
+      box-shadow: 0 0 25px rgba(14, 165, 233, 0.6);
     }
 
     .btn-ghost {
@@ -305,12 +461,8 @@
 
     /* Hero graph */
     .graph-panel {
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: var(--panel);
       padding: 20px;
       position: relative;
-      overflow: hidden;
     }
 
     .graph-panel .panel-label {
@@ -424,9 +576,7 @@
     }
 
     .spec-sheet {
-      border: 1px solid var(--line);
       border-radius: 6px;
-      background: var(--panel);
     }
 
     .spec-row {
@@ -493,7 +643,7 @@
 
     .tl-item.current .tl-dot {
       border-color: var(--green);
-      box-shadow: 0 0 0 4px rgba(95, 217, 164, 0.14);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
     }
 
     .tl-head {
@@ -529,7 +679,7 @@
       font-family: var(--font-mono);
       font-size: 10px;
       color: var(--green);
-      border: 1px solid rgba(95, 217, 164, 0.35);
+      border: 1px solid rgba(16, 185, 129, 0.35);
       padding: 2px 8px;
       border-radius: 3px;
       margin-left: 10px;
@@ -540,7 +690,7 @@
     .tl-list {
       color: var(--text-muted);
       font-size: 14.5px;
-      max-width: 680px;
+      max-width: 800px;
     }
 
     .tl-list li {
@@ -560,15 +710,10 @@
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--line-soft);
-      border: 1px solid var(--line-soft);
-      border-radius: 6px;
-      overflow: hidden;
+      gap: 16px;
     }
 
     .skill-card {
-      background: var(--panel);
       padding: 26px;
     }
 
@@ -600,6 +745,7 @@
     .chip:hover {
       border-color: var(--accent);
       color: var(--accent);
+      box-shadow: 0 0 10px rgba(14, 165, 233, 0.2);
     }
 
     /* ---------- Projects ---------- */
@@ -610,16 +756,23 @@
     }
 
     .project-card {
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: var(--panel);
       padding: 28px;
-      transition: border-color .2s ease, transform .2s ease;
     }
 
-    .project-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-3px);
+    .project-card .project-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .project-card:hover .project-overlay {
+      transform: scaleX(1);
     }
 
     .project-card h3 {
@@ -627,6 +780,24 @@
       font-size: 19px;
       font-weight: 600;
       margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .project-card h3::after {
+      content: '↗';
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--accent);
+      opacity: 0;
+      transform: translate(-5px, 5px);
+      transition: all 0.2s ease;
+    }
+
+    .project-card:hover h3::after {
+      opacity: 1;
+      transform: translate(0, 0);
     }
 
     .project-card p {
@@ -654,58 +825,65 @@
       grid-column: 1 / -1;
     }
 
-    /* ---------- Expertise ---------- */
-    .expertise-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+    /* ---------- Modals ---------- */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--modal-bg);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
     }
 
-    .expertise-col h4 {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 14px;
-    }
-
-    .expertise-col ul li {
-      color: var(--text-muted);
-      font-size: 13.5px;
-      padding: 5px 0;
-      border-bottom: 1px dashed var(--line-soft);
-    }
-
-    .expertise-col ul li:last-child {
-      border-bottom: none;
-    }
-
-    /* ---------- Achievements ---------- */
-    .ach-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .ach-item {
+    .modal.show {
       display: flex;
-      gap: 14px;
-      padding: 18px;
-      border: 1px solid var(--line-soft);
-      border-radius: 6px;
+      opacity: 1;
+    }
+
+    .modal-content {
       background: var(--panel-2);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 40px;
+      max-width: 760px;
+      width: 90%;
+      position: relative;
+      transform: translateY(20px) scale(0.95);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 10px 50px rgba(14, 165, 233, 0.15);
     }
 
-    .ach-item .mark {
-      color: var(--green);
-      font-family: var(--font-mono);
-      flex-shrink: 0;
+    .modal.show .modal-content {
+      transform: translateY(0) scale(1);
     }
 
-    .ach-item p {
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 24px;
       color: var(--text-muted);
-      font-size: 13.5px;
+      font-size: 28px;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .close-btn:hover {
+      color: var(--accent);
+      transform: rotate(90deg);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
     }
 
     /* ---------- Education / Philosophy ---------- */
@@ -717,10 +895,7 @@
 
     .edu-card,
     .phil-card {
-      border: 1px solid var(--line);
-      border-radius: 6px;
       padding: 30px;
-      background: var(--panel);
     }
 
     .edu-card h3 {
@@ -786,9 +961,6 @@
 
     /* ---------- Contact ---------- */
     .contact-panel {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--panel);
       padding: 56px;
       text-align: center;
     }
@@ -828,7 +1000,7 @@
       text-align: left;
       max-width: 420px;
       margin: 0 auto;
-      background: var(--bg);
+      background: var(--panel-2);
       border: 1px solid var(--line-soft);
       border-radius: 6px;
       padding: 18px 20px;
@@ -869,6 +1041,12 @@
       transform: translateY(0);
     }
 
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       * {
         animation: none !important;
@@ -895,15 +1073,7 @@
         grid-template-columns: 1fr;
       }
 
-      .expertise-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
       .edu-phil {
-        grid-template-columns: 1fr;
-      }
-
-      .ach-grid {
         grid-template-columns: 1fr;
       }
 
@@ -911,55 +1081,69 @@
         display: none;
       }
     }
-
-    @media (max-width:560px) {
-      .expertise-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-panel {
-        padding: 36px 22px;
-      }
-
-      .hero {
-        padding-top: 140px;
-      }
-    }
-  
-    @keyframes fadeIn {
-      to { opacity: 1; }
-    }
-  
-    @keyframes blink {
-      50% { border-color: transparent; }
-    }
   </style>
 </head>
 
 <body>
 
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div id="custom-cursor"></div>
+  <div id="cursor-trail"></div>
+
   <!-- Agentic Background and Logs -->
-  <canvas id="agent-network" style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:0; pointer-events:none;"></canvas>
-  <div id="agent-logs" style="position:fixed; bottom:20px; right:20px; width:300px; background:rgba(5,5,5,0.7); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid var(--line); border-radius:8px; padding:16px; font-family:var(--font-mono); font-size:11px; color:var(--text-muted); z-index:100; max-height:160px; overflow:hidden; display:flex; flex-direction:column; gap:8px; pointer-events:none; box-shadow:var(--agent-glow);">
-    <div style="color:var(--accent); text-transform:uppercase; font-size:10px; letter-spacing:1px; border-bottom:1px solid var(--line-soft); padding-bottom:8px; margin-bottom:4px; display:flex; align-items:center; gap:6px;">
-        <span style="display:inline-block; width:6px; height:6px; background:var(--green); border-radius:50%; box-shadow:0 0 8px var(--green); animation:pulse-dot 2s infinite;"></span>
-        Agent Orchestrator // Active
+  <canvas id="agent-network"
+    style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; pointer-events:none;"></canvas>
+  <div id="agent-logs"
+    style="position:fixed; bottom:20px; right:20px; width:300px; background:var(--panel-2); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid var(--line); border-radius:8px; padding:16px; font-family:var(--font-mono); font-size:11px; color:var(--text-muted); z-index:100; max-height:160px; overflow:hidden; display:flex; flex-direction:column; gap:8px; pointer-events:none; box-shadow:var(--agent-glow);">
+    <div
+      style="color:var(--accent); text-transform:uppercase; font-size:10px; letter-spacing:1px; border-bottom:1px solid var(--line-soft); padding-bottom:8px; margin-bottom:4px; display:flex; align-items:center; gap:6px;">
+      <span
+        style="display:inline-block; width:6px; height:6px; background:var(--green); border-radius:50%; box-shadow:0 0 8px var(--green); animation:pulse-dot 2s infinite;"></span>
+      Agent Orchestrator // Active
     </div>
     <div id="log-container" style="display:flex; flex-direction:column; gap:6px;"></div>
   </div>
 
+  <!-- Modal Container -->
+  <div id="project-modal" class="modal">
+    <div class="modal-content glow-card">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h2 id="modal-title" class="modal-title"></h2>
+      <div class="stack-row" id="modal-stack" style="margin-bottom: 24px;"></div>
+      <ul id="modal-desc" class="tl-list"></ul>
+    </div>
+  </div>
 
   <header>
     <div class="wrap">
       <div class="logo"><span class="dot"></span> SAKSHAM.SHARMA / AI-ENGINEER</div>
       <nav>
         <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about" class="hover-target">About</a></li>
+          <li><a href="#experience" class="hover-target">Experience</a></li>
+          <li><a href="#skills" class="hover-target">Skills</a></li>
+          <li><a href="#projects" class="hover-target">Projects</a></li>
+          <li><a href="#education" class="hover-target">Education</a></li>
+          <li><a href="#contact" class="hover-target">Contact</a></li>
+          <li>
+            <button id="theme-toggle" class="hover-target"
+              style="background:none; border:none; color:var(--text-muted); cursor:none; display:flex; align-items:center; margin-left:16px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" id="theme-icon">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </button>
+          </li>
         </ul>
       </nav>
     </div>
@@ -970,68 +1154,75 @@
       <div>
         <div class="status-line">System online — accepting new opportunities</div>
         <h1 class="name">Saksham Sharma</h1>
-        <div class="role-line" style="display:inline-block; border-right: 2px solid var(--accent); padding-right: 4px; animation: blink 1s step-end infinite;">AI Engineer <span class="sep">/</span> Generative AI <span class="sep">/</span> Agentic
+        <div class="role-line">AI Engineer <span class="sep">/</span> Generative AI <span class="sep">/</span> Agentic
           AI <span class="sep">/</span> LLM Systems <span class="sep">/</span> AI Infrastructure</div>
         <p class="hero-desc">I build production-grade AI systems on top of large language models — agentic workflows,
           retrieval-augmented search, voice pipelines, and the infrastructure that keeps them running at scale.</p>
         <div class="hero-meta">
-          <div>Role<strong>AI Engineer @ Amantya Technologies</strong></div>
+          <div>Role<strong>Software Engineer - AI @ Amantya Technologies</strong></div>
           <div>Education<strong>B.Tech, AI &amp; Machine Learning</strong></div>
           <div>Based in<strong>India</strong></div>
         </div>
         <div class="cta-row">
-          <a href="#projects" class="btn btn-primary">View Projects</a>
-          <a href="#" class="btn btn-ghost">Download Resume</a>
-          <a href="#contact" class="btn btn-ghost">Contact Me</a>
+          <a href="#projects" class="btn btn-primary hover-target">View Projects</a>
+          <a href="https://drive.google.com/file/d/12ueKvVuq5ii4uWLZFnR9W0P0dxqcL1Bz/view?usp=sharing" target="_blank"
+            class="btn btn-ghost hover-target">Download Resume</a>
+          <a href="#contact" class="btn btn-ghost hover-target">Contact Me</a>
         </div>
       </div>
 
-      <div class="graph-panel">
+      <div class="graph-panel glow-card hover-target">
         <div class="panel-label"><span>agent_orchestration.graph</span><span>live</span></div>
+        <div id="node-info-panel"
+          style="position: absolute; bottom: 20px; left: 20px; right: 20px; background: rgba(5,5,5,0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--accent); border-radius: 6px; padding: 14px; font-family: var(--font-mono); font-size: 11.5px; opacity: 0; pointer-events: none; transition: all 0.3s ease; transform: translateY(10px); z-index: 20; box-shadow: 0 0 20px rgba(14, 165, 233, 0.15);">
+          <div
+            style="color: var(--accent); font-weight: bold; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--line-soft); padding-bottom: 6px;"
+            id="node-title">Node Name</div>
+          <div style="color: var(--text-muted); line-height: 1.5;" id="node-desc">Node description...</div>
+        </div>
         <svg viewBox="0 0 380 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="3" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur"/>
-              <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-          </filter>
-        </defs>
+          <defs>
+            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <line class="flow-line" x1="190" y1="60" x2="90" y2="140" stroke="rgba(14, 165, 233, 0.4)"
+            stroke-width="1.5" />
+          <line class="flow-line" x1="190" y1="60" x2="190" y2="140" stroke="rgba(14, 165, 233, 0.4)"
+            stroke-width="1.5" />
+          <line class="flow-line" x1="190" y1="60" x2="290" y2="140" stroke="rgba(14, 165, 233, 0.4)"
+            stroke-width="1.5" />
+          <line class="flow-line" x1="90" y1="140" x2="190" y2="230" stroke="rgba(14, 165, 233, 0.4)"
+            stroke-width="1.5" />
+          <line class="flow-line" x1="190" y1="140" x2="190" y2="230" stroke="rgba(14, 165, 233, 0.4)"
+            stroke-width="1.5" />
+          <line class="flow-line" x1="290" y1="140" x2="190" y2="230" stroke="rgba(14, 165, 233, 0.4)"
+            stroke-width="1.5" />
 
-          <line class="flow-line" x1="190" y1="60" x2="90" y2="140" stroke="#2A3541" stroke-width="1.5" />
-          <line class="flow-line" x1="190" y1="60" x2="190" y2="140" stroke="#2A3541" stroke-width="1.5" />
-          <line class="flow-line" x1="190" y1="60" x2="290" y2="140" stroke="#2A3541" stroke-width="1.5" />
-          <line class="flow-line" x1="90" y1="140" x2="190" y2="230" stroke="#2A3541" stroke-width="1.5" />
-          <line class="flow-line" x1="190" y1="140" x2="190" y2="230" stroke="#2A3541" stroke-width="1.5" />
-          <line class="flow-line" x1="290" y1="140" x2="190" y2="230" stroke="#2A3541" stroke-width="1.5" />
-
-          <g class="node-pulse">
-            <circle cx="190" cy="60" r="26" fill="#10151C" stroke="#0EA5E9" filter="url(#glow)" stroke-width="1.5" />
-            <text x="190" y="64" text-anchor="middle" fill="#E7ECF0" font-size="10"
-              font-family="JetBrains Mono">Router</text>
+          <g class="node-pulse hover-target" style="cursor: none;" onmouseenter="showNodeInfo('router')" onmouseleave="hideNodeInfo()">
+            <circle cx="190" cy="60" r="26" fill="var(--svg-node-bg)" stroke="var(--accent)" filter="url(#glow)" stroke-width="1.5" pointer-events="all" />
+            <text x="190" y="64" text-anchor="middle" fill="var(--text)" font-size="10" font-family="JetBrains Mono" pointer-events="none">Router</text>
           </g>
-          <g class="node-pulse d2">
-            <circle cx="90" cy="140" r="24" fill="#10151C" stroke="#10B981" filter="url(#glow)" stroke-width="1.5" />
-            <text x="90" y="144" text-anchor="middle" fill="#E7ECF0" font-size="9.5"
-              font-family="JetBrains Mono">RAG</text>
+          <g class="node-pulse d2 hover-target" style="cursor: none;" onmouseenter="showNodeInfo('rag')" onmouseleave="hideNodeInfo()">
+            <circle cx="90" cy="140" r="24" fill="var(--svg-node-bg)" stroke="var(--green)" filter="url(#glow)" stroke-width="1.5" pointer-events="all" />
+            <text x="90" y="144" text-anchor="middle" fill="var(--text)" font-size="9.5" font-family="JetBrains Mono" pointer-events="none">RAG</text>
           </g>
-          <g class="node-pulse d3">
-            <circle cx="190" cy="140" r="24" fill="#10151C" stroke="#F59E0B" filter="url(#glow)" stroke-width="1.5" />
-            <text x="190" y="144" text-anchor="middle" fill="#E7ECF0" font-size="9.5"
-              font-family="JetBrains Mono">Voice</text>
+          <g class="node-pulse d3 hover-target" style="cursor: none;" onmouseenter="showNodeInfo('vision')" onmouseleave="hideNodeInfo()">
+            <circle cx="190" cy="140" r="24" fill="var(--svg-node-bg)" stroke="var(--amber)" filter="url(#glow)" stroke-width="1.5" pointer-events="all" />
+            <text x="190" y="144" text-anchor="middle" fill="var(--text)" font-size="9.5" font-family="JetBrains Mono" pointer-events="none">Vision</text>
           </g>
-          <g class="node-pulse d4">
-            <circle cx="290" cy="140" r="24" fill="#10151C" stroke="#0EA5E9" filter="url(#glow)" stroke-width="1.5" />
-            <text x="290" y="144" text-anchor="middle" fill="#E7ECF0" font-size="9"
-              font-family="JetBrains Mono">Memory</text>
+          <g class="node-pulse d4 hover-target" style="cursor: none;" onmouseenter="showNodeInfo('memory')" onmouseleave="hideNodeInfo()">
+            <circle cx="290" cy="140" r="24" fill="var(--svg-node-bg)" stroke="var(--accent)" filter="url(#glow)" stroke-width="1.5" pointer-events="all" />
+            <text x="290" y="144" text-anchor="middle" fill="var(--text)" font-size="9" font-family="JetBrains Mono" pointer-events="none">Memory</text>
           </g>
-          <g class="node-pulse">
-            <circle cx="190" cy="230" r="28" fill="#10151C" stroke="#F8FAFC" filter="url(#glow)" stroke-width="1.5" />
-            <text x="190" y="228" text-anchor="middle" fill="#E7ECF0" font-size="9.5"
-              font-family="JetBrains Mono">Response</text>
-            <text x="190" y="240" text-anchor="middle" fill="#8C99A6" font-size="8"
-              font-family="JetBrains Mono">vLLM</text>
+          <g class="node-pulse hover-target" style="cursor: none;" onmouseenter="showNodeInfo('response')" onmouseleave="hideNodeInfo()">
+            <circle cx="190" cy="230" r="28" fill="var(--svg-node-bg)" stroke="var(--text)" filter="url(#glow)" stroke-width="1.5" pointer-events="all" />
+            <text x="190" y="228" text-anchor="middle" fill="var(--text)" font-size="9.5" font-family="JetBrains Mono" pointer-events="none">Response</text>
+            <text x="190" y="240" text-anchor="middle" fill="var(--text-dim)" font-size="8" font-family="JetBrains Mono" pointer-events="none">vLLM</text>
           </g>
         </svg>
       </div>
@@ -1043,26 +1234,27 @@
       <div class="eyebrow">About</div>
       <h2 class="section-title">From telecom automation to enterprise agent platforms.</h2>
       <div class="about-grid">
-        <div class="about-copy reveal">
+        <div class="about-copy reveal hover-target">
           <p>I'm an AI Engineer who designs, builds, and ships enterprise-grade AI systems on modern generative AI
             technology. My work spans <strong>Large Language Models</strong>, <strong>Agentic AI</strong>,
-            <strong>Retrieval-Augmented Generation</strong>, <strong>Voice AI</strong>, time series forecasting, and the
+            <strong>Retrieval-Augmented Generation</strong>, <strong>Computer Vision</strong>, time series forecasting,
+            and the
             infrastructure that keeps all of it running in production.
           </p>
-          <p>Over the past year I've worked on AI systems for telecom automation, multi-agent orchestration, speech
-            intelligence, and enterprise document understanding — everything from model integration and API development
-            to GPU optimization and cloud deployment.</p>
+          <p>Over the past year I've worked on AI systems for multi-agent orchestration, document processing, and
+            enterprise automation — everything from model integration and API development to GPU optimization and cloud
+            deployment.</p>
           <p>I care about systems that hold up outside a demo: reliable, scalable, and built to deliver measurable
             business value, not just impressive benchmarks.</p>
         </div>
-        <div class="spec-sheet reveal">
-          <div class="spec-row"><span class="k">Current Role</span><span class="v">AI Engineer, Amantya
+        <div class="spec-sheet glow-card reveal hover-target">
+          <div class="spec-row"><span class="k">Current Role</span><span class="v">Software Engineer - AI, Amantya
               Technologies</span></div>
           <div class="spec-row"><span class="k">Core Stack</span><span class="v">LangGraph · FastAPI · vLLM</span></div>
-          <div class="spec-row"><span class="k">Focus Areas</span><span class="v">Agentic AI · RAG · Voice AI</span>
+          <div class="spec-row"><span class="k">Focus Areas</span><span class="v">Agentic AI · RAG · Vision AI</span>
           </div>
           <div class="spec-row"><span class="k">Infra</span><span class="v">Docker · Kafka · GPU Inference</span></div>
-          <div class="spec-row"><span class="k">Education</span><span class="v">B.Tech, AI &amp; ML — CGPA 8.57</span>
+          <div class="spec-row"><span class="k">Education</span><span class="v">B.Tech, AI &amp; ML — CGPA 8.571</span>
           </div>
           <div class="spec-row"><span class="k">Location</span><span class="v">India</span></div>
         </div>
@@ -1075,39 +1267,42 @@
       <div class="eyebrow">Experience</div>
       <h2 class="section-title">Building and deploying AI systems in production.</h2>
       <div class="timeline">
-        <div class="tl-item current reveal">
+        <div class="tl-item current reveal hover-target">
           <div class="tl-dot"></div>
           <div class="tl-head">
-            <div class="tl-role">Software Engineer — AI <span class="tl-tag">Current</span></div>
+            <div class="tl-role">Software Engineer - AI <span class="tl-tag">Current</span></div>
             <div class="tl-date">June 2025 — Present</div>
           </div>
-          <div class="tl-org">Amantya Technologies</div>
+          <div class="tl-org">Amantya Technologies | India</div>
           <ul class="tl-list">
-            <li>Built production-ready AI APIs using FastAPI and Docker.</li>
-            <li>Designed multi-agent AI systems using LangGraph.</li>
-            <li>Developed scalable Retrieval-Augmented Generation pipelines.</li>
-            <li>Built AI-powered Root Cause Analysis solutions for telecom networks.</li>
-            <li>Optimized and deployed LLMs using vLLM on GPU infrastructure.</li>
-            <li>Designed real-time AI pipelines using Kafka, Redis, ClickHouse, MongoDB, and Qdrant.</li>
-            <li>Developed time series forecasting models for telecom network prediction.</li>
-            <li>Contributed to AI-assisted migration of enterprise .NET applications.</li>
-            <li>Built a production-grade hybrid ASR correction pipeline for telecom voicebots using LoRA fine-tuned
-              T5-Base and NLP techniques.</li>
+            <li>Built and deployed Time Series forecasting models for Signal Quality Degradation, Handover Prediction,
+              and Cell State Prediction using XGBoost</li>
+            <li>Developed and deployed scalable AI APIs using FastAPI, Docker, and Virtual Machines</li>
+            <li>Implemented a Multi-Agent Orchestration System using LangGraph for intelligent workflow automation</li>
+            <li>Designed a real-time AI pipeline integrating Kafka, Redis, ClickHouse, Qdrant, MongoDB, and LLMs for
+              automated Root Cause Analysis (RCA)</li>
+            <li>Optimized and deployed LLMs using vLLM on minimal GPU configurations including NVIDIA L40s</li>
+            <li>Contributed to migrating the Landmark Group Metropix project from .NET Framework 4 to .NET 8 using
+              AI-assisted development tools</li>
           </ul>
         </div>
-        <div class="tl-item reveal">
+        <div class="tl-item reveal hover-target">
           <div class="tl-dot"></div>
           <div class="tl-head">
             <div class="tl-role">Data Science Intern</div>
             <div class="tl-date">Oct 2024 — May 2025</div>
           </div>
-          <div class="tl-org">Consint Solutions Pvt. Ltd.</div>
+          <div class="tl-org">Consint Solutions Pvt. Ltd. | India</div>
           <ul class="tl-list">
-            <li>Developed multilingual document processing pipelines.</li>
-            <li>Built OCR solutions using EasyOCR and Azure AI Form Recognizer.</li>
-            <li>Applied LLMs and VLMs for intelligent document extraction.</li>
-            <li>Created data pipelines for computer vision model training.</li>
-            <li>Designed rule-based extraction systems for complex document formats.</li>
+            <li>Applied LLMs and VLMs with prompt engineering for high-accuracy entity extraction from complex documents
+            </li>
+            <li>Developed multilingual OCR and document processing pipelines using EasyOCR and Azure AI Form Recognizer
+            </li>
+            <li>Built data pipelines to convert AWS Textract JSON into YOLOv8-compatible annotations for object
+              detection training</li>
+            <li>Performed data annotation, preprocessing, and statistical analysis to improve model training quality
+            </li>
+            <li>Designed rule-based extraction systems to handle noisy and inconsistent document formats</li>
           </ul>
         </div>
       </div>
@@ -1119,50 +1314,27 @@
       <div class="eyebrow">Technical Skills</div>
       <h2 class="section-title">The stack behind the systems.</h2>
       <div class="skills-grid reveal">
-        <div class="skill-card">
-          <h3>Programming</h3>
+        <div class="skill-card glow-card hover-target">
+          <h3>Languages &amp; Databases</h3>
           <div class="chip-row">
-            <span class="chip">Python</span><span class="chip">SQL</span>
+            <span class="chip">Python</span><span class="chip">MySQL</span><span class="chip">MongoDB</span>
+            <span class="chip">InfluxDB</span><span class="chip">ClickHouse</span>
           </div>
         </div>
-        <div class="skill-card">
-          <h3>Artificial Intelligence</h3>
+        <div class="skill-card glow-card hover-target">
+          <h3>AI/ML Core</h3>
           <div class="chip-row">
-            <span class="chip">Generative AI</span><span class="chip">LLMs</span><span class="chip">VLMs</span>
-            <span class="chip">Agentic AI</span><span class="chip">RAG</span><span class="chip">Prompt
-              Engineering</span>
-            <span class="chip">Transformers</span><span class="chip">LoRA Fine-Tuning</span><span
-              class="chip">NLP</span>
-            <span class="chip">Deep Learning</span><span class="chip">Computer Vision</span><span class="chip">Time
-              Series Forecasting</span>
+            <span class="chip">Deep Learning</span><span class="chip">Generative AI</span><span class="chip">NLP</span>
+            <span class="chip">Computer Vision</span><span class="chip">RAG</span><span class="chip">Agentic AI</span>
+            <span class="chip">LLMs</span><span class="chip">VLMs</span><span class="chip">Transformers</span>
           </div>
         </div>
-        <div class="skill-card">
-          <h3>Frameworks &amp; Libraries</h3>
+        <div class="skill-card glow-card hover-target">
+          <h3>Frameworks &amp; Infra</h3>
           <div class="chip-row">
-            <span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">FastAPI</span>
-            <span class="chip">PyTorch</span><span class="chip">Hugging Face</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <h3>Databases &amp; Vector Stores</h3>
-          <div class="chip-row">
-            <span class="chip">MongoDB</span><span class="chip">MySQL</span><span class="chip">ClickHouse</span>
-            <span class="chip">Redis</span><span class="chip">Qdrant</span><span class="chip">FAISS</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <h3>Infrastructure &amp; DevOps</h3>
-          <div class="chip-row">
-            <span class="chip">Docker</span><span class="chip">Kafka</span><span class="chip">Linux</span>
-            <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">vLLM</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <h3>Model Families</h3>
-          <div class="chip-row">
-            <span class="chip">GPT</span><span class="chip">Qwen</span><span class="chip">Llama</span>
-            <span class="chip">T5</span><span class="chip">Zephyr</span>
+            <span class="chip">PyTorch</span><span class="chip">FastAPI</span><span class="chip">LangGraph</span>
+            <span class="chip">Kafka</span><span class="chip">Docker</span><span class="chip">Redis</span>
+            <span class="chip">Git</span><span class="chip">vLLM</span><span class="chip">Linux</span>
           </div>
         </div>
       </div>
@@ -1174,16 +1346,20 @@
       <div class="eyebrow">Featured Projects</div>
       <h2 class="section-title">Systems shipped, not just prototyped.</h2>
       <div class="project-grid">
-        <div class="project-card reveal">
+
+        <div class="project-card glow-card reveal hover-target" onclick="openModal('agent')" style="cursor: none;">
+          <div class="project-overlay"></div>
           <h3>Enterprise Multi-Agent AI Assistant</h3>
           <p>A modular multi-agent platform built with LangGraph, with specialized agents for travel planning, wellness,
             music, and research. Includes persistent conversational memory, intelligent routing, and real-time API
-            integrations, running on self-hosted Qwen models served with vLLM.</p>
+            integrations.</p>
           <div class="stack-row">
             <span>LangGraph</span><span>LangChain</span><span>FastAPI</span><span>SQLite</span><span>vLLM</span><span>Qwen</span>
           </div>
         </div>
-        <div class="project-card reveal">
+
+        <div class="project-card glow-card reveal hover-target" onclick="openModal('telecom')" style="cursor: none;">
+          <div class="project-overlay"></div>
           <h3>Telecom Root Cause Analysis Platform</h3>
           <p>A real-time root cause analysis system that processes telecom packet events at scale, with LLM-powered
             reasoning layered on top to automate network issue diagnosis.</p>
@@ -1191,18 +1367,21 @@
             <span>Kafka</span><span>ClickHouse</span><span>MongoDB</span><span>Redis</span><span>Qdrant</span><span>FastAPI</span><span>LLMs</span>
           </div>
         </div>
-        <div class="project-card reveal">
+
+        <div class="project-card glow-card reveal hover-target" onclick="openModal('asr')" style="cursor: none;">
+          <div class="project-overlay"></div>
           <h3>Hybrid ASR Correction Pipeline</h3>
           <p>A production speech-correction pipeline for telecom voicebots, combining a LoRA fine-tuned T5 model with
-            deterministic NLP heuristics and RapidFuzz matching to improve transcription quality and intent recognition
-            while keeping inference latency low.</p>
+            deterministic NLP heuristics and RapidFuzz matching to improve transcription quality.</p>
           <div class="stack-row">
             <span>T5</span><span>LoRA</span><span>Hugging
               Face</span><span>NLP</span><span>RapidFuzz</span><span>FastAPI</span>
           </div>
         </div>
-        <div class="project-card reveal">
-          <h3>RAG PDF Assistant</h3>
+
+        <div class="project-card glow-card reveal hover-target" onclick="openModal('rag')" style="cursor: none;">
+          <div class="project-overlay"></div>
+          <h3>Retrieval-Augmented Generation (RAG) PDF Assistant</h3>
           <p>A GPU-optimized document question-answering system with semantic chunking, FAISS vector search, and custom
             retrieval pipelines over quantized LLMs for efficient PDF knowledge retrieval.</p>
           <div class="stack-row">
@@ -1210,111 +1389,38 @@
               Face</span><span>FastAPI</span>
           </div>
         </div>
-        <div class="project-card wide reveal">
+
+        <div class="project-card wide glow-card reveal hover-target" onclick="openModal('atm')" style="cursor: none;">
+          <div class="project-overlay"></div>
           <h3>AI-Based ATM Accessibility System</h3>
           <p>An accessibility-first ATM interaction system for visually impaired users, combining voice commands and
             text-to-speech with an accessible interface to support independent banking.</p>
+          <div class="stack-row">
+            <span>Voice Recognition</span><span>TTS</span><span>Accessibility UI</span><span>AI Assistance</span>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <section id="expertise">
-    <div class="wrap">
-      <div class="eyebrow">Technical Expertise</div>
-      <h2 class="section-title">Where the depth sits.</h2>
-      <div class="expertise-grid">
-        <div class="expertise-col reveal">
-          <h4>AI Engineering</h4>
-          <ul>
-            <li>Multi-Agent Systems</li>
-            <li>RAG</li>
-            <li>Prompt Engineering</li>
-            <li>LLM Deployment</li>
-            <li>Context &amp; Memory Systems</li>
-            <li>Semantic Search</li>
-            <li>Workflow Automation</li>
-          </ul>
-        </div>
-        <div class="expertise-col reveal">
-          <h4>Machine Learning</h4>
-          <ul>
-            <li>Time Series Forecasting</li>
-            <li>XGBoost</li>
-            <li>Deep Learning</li>
-            <li>NLP</li>
-            <li>Computer Vision</li>
-          </ul>
-        </div>
-        <div class="expertise-col reveal">
-          <h4>AI Infrastructure</h4>
-          <ul>
-            <li>GPU Inference</li>
-            <li>vLLM</li>
-            <li>Docker</li>
-            <li>FastAPI</li>
-            <li>Kafka</li>
-            <li>Vector Databases</li>
-            <li>REST APIs</li>
-          </ul>
-        </div>
-        <div class="expertise-col reveal">
-          <h4>Writing &amp; Sharing</h4>
-          <ul>
-            <li>LLMs &amp; Agentic AI</li>
-            <li>LangGraph</li>
-            <li>RAG &amp; FlashAttention</li>
-            <li>AI Infrastructure</li>
-            <li>Production AI Systems</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="achievements">
-    <div class="wrap">
-      <div class="eyebrow">Achievements</div>
-      <h2 class="section-title">Impact, in short.</h2>
-      <div class="ach-grid">
-        <div class="ach-item reveal"><span class="mark">✓</span>
-          <p>Built production-ready enterprise AI applications end to end.</p>
-        </div>
-        <div class="ach-item reveal"><span class="mark">✓</span>
-          <p>Developed scalable multi-agent AI systems for real workflows.</p>
-        </div>
-        <div class="ach-item reveal"><span class="mark">✓</span>
-          <p>Designed real-time AI pipelines for telecom automation.</p>
-        </div>
-        <div class="ach-item reveal"><span class="mark">✓</span>
-          <p>Deployed optimized LLMs using vLLM on GPU infrastructure.</p>
-        </div>
-        <div class="ach-item reveal"><span class="mark">✓</span>
-          <p>Built low-latency Voice AI solutions for enterprise use.</p>
-        </div>
-        <div class="ach-item reveal"><span class="mark">✓</span>
-          <p>Contributed to enterprise software modernization with AI-assisted development.</p>
-        </div>
       </div>
     </div>
   </section>
 
   <section id="education">
     <div class="wrap">
-      <div class="eyebrow">Education &amp; Philosophy</div>
-      <h2 class="section-title">Where it started, and why it matters.</h2>
+      <div class="eyebrow">Education</div>
+      <h2 class="section-title">Academic Background.</h2>
       <div class="edu-phil">
-        <div class="edu-card reveal">
+        <div class="edu-card glow-card reveal hover-target">
           <h3>Bachelor of Technology</h3>
           <div class="sub">Artificial Intelligence &amp; Machine Learning</div>
-          <div class="school">Meerut Institute of Engineering and Technology</div>
-          <div class="cgpa">CGPA — <strong>8.57</strong></div>
+          <div class="school">Meerut Institute of Engineering and Technology (2021 – 2025)</div>
+          <div class="cgpa">CGPA — <strong>8.571</strong></div>
           <div class="course-tags">
-            <span>Machine Learning</span><span>Deep Learning</span><span>Artificial Intelligence</span>
-            <span>Data Structures &amp; Algorithms</span><span>DBMS</span><span>Computer Networks</span>
+            <span>Data Structures</span><span>Algorithms</span><span>DBMS</span>
+            <span>Machine Learning</span><span>Deep Learning</span><span>Artificial Intelligence</span><span>Computer
+              Networks</span>
           </div>
         </div>
-        <div class="phil-card reveal">
+        <div class="phil-card glow-card reveal hover-target">
           <blockquote>“Great AI is not defined by the size of its model, but by the value it delivers in production. I
             believe in building intelligent systems that are reliable, scalable, and solve real business problems
             through thoughtful engineering.”</blockquote>
@@ -1325,15 +1431,15 @@
 
   <section id="contact" style="border-bottom:none;">
     <div class="wrap">
-      <div class="contact-panel reveal">
+      <div class="contact-panel glow-card reveal hover-target">
         <div class="eyebrow">Contact</div>
         <h2>Let's build something reliable.</h2>
         <p class="lead">Open to AI Engineer, Applied AI Engineer, GenAI Engineer, and AI Platform roles.</p>
         <div class="contact-links">
-          <a href="mailto:ssrajeev.sharma40@gmail.com" class="btn btn-primary">Email Me</a>
+          <a href="mailto:ssrajeev.sharma40@gmail.com" class="btn btn-primary hover-target">Email Me</a>
           <a href="https://linkedin.com/in/saksham-sharma-86b745277" target="_blank" rel="noopener"
-            class="btn btn-ghost">LinkedIn</a>
-          <a href="https://github.com/Saksham712003" class="btn btn-ghost">GitHub</a>
+            class="btn btn-ghost hover-target">LinkedIn</a>
+          <a href="https://github.com/Saksham712003" class="btn btn-ghost hover-target">GitHub</a>
         </div>
         <div class="term-block">
           <div class="line"><span class="prompt">$</span> whoami</div>
@@ -1350,6 +1456,42 @@
   </footer>
 
   <script>
+    // Custom Cursor tracking
+    const cursor = document.getElementById('custom-cursor');
+    const cursorTrail = document.getElementById('cursor-trail');
+    const hoverTargets = document.querySelectorAll('.hover-target');
+
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+
+      // Trail effect with slight delay
+      setTimeout(() => {
+        cursorTrail.style.left = e.clientX + 'px';
+        cursorTrail.style.top = e.clientY + 'px';
+      }, 50);
+    });
+
+    hoverTargets.forEach(target => {
+      target.addEventListener('mouseenter', () => {
+        cursor.classList.add('active');
+      });
+      target.addEventListener('mouseleave', () => {
+        cursor.classList.remove('active');
+      });
+    });
+
+    // Glowing Cards mouse tracking
+    document.querySelectorAll('.glow-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
     // Scroll reveal
     const revealEls = document.querySelectorAll('.reveal');
     const io = new IntersectionObserver((entries) => {
@@ -1362,20 +1504,19 @@
     }, { threshold: 0.12 });
     revealEls.forEach(el => io.observe(el));
 
-    
     // Agentic Network Canvas
     const canvas = document.getElementById('agent-network');
     const ctx = canvas.getContext('2d');
     let width = canvas.width = window.innerWidth;
     let height = canvas.height = window.innerHeight;
-    
+
     window.addEventListener('resize', () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
     });
 
     const particles = [];
-    for(let i = 0; i < 60; i++) {
+    for (let i = 0; i < 60; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -1387,25 +1528,26 @@
 
     function drawNetwork() {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = 'rgba(14, 165, 233, 0.6)';
-      ctx.strokeStyle = 'rgba(14, 165, 233, 0.15)';
-      
-      for(let i = 0; i < particles.length; i++) {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      ctx.fillStyle = isLight ? 'rgba(2, 132, 199, 0.6)' : 'rgba(14, 165, 233, 0.6)';
+      ctx.strokeStyle = isLight ? 'rgba(2, 132, 199, 0.25)' : 'rgba(14, 165, 233, 0.15)';
+
+      for (let i = 0; i < particles.length; i++) {
         let p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        
-        if(p.x < 0 || p.x > width) p.vx *= -1;
-        if(p.y < 0 || p.y > height) p.vy *= -1;
-        
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fill();
-        
-        for(let j = i + 1; j < particles.length; j++) {
+
+        for (let j = i + 1; j < particles.length; j++) {
           let p2 = particles[j];
           let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-          if(dist < 120) {
+          if (dist < 120) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
@@ -1425,7 +1567,7 @@
       "[Memory] Updating conversation state...",
       "[vLLM] Generating optimal response...",
       "[Tool] Executing search operation...",
-      "[Voice] Transcribing audio input...",
+      "[Vision] Processing image embeddings...",
       "[System] Latency optimized to 34ms.",
       "[Agent] Validating output coherence..."
     ];
@@ -1436,14 +1578,194 @@
       log.style.opacity = 0;
       log.style.animation = "fadeIn 0.3s forwards";
       logContainer.appendChild(log);
-      
-      if(logContainer.children.length > 4) {
+
+      if (logContainer.children.length > 4) {
         logContainer.removeChild(logContainer.firstChild);
       }
-      
+
       setTimeout(addLog, Math.random() * 2500 + 1000);
     }
     addLog();
+
+    // Modal Logic
+    const projectData = {
+      'atm': {
+        title: 'AI-Based ATM Accessibility for Visually Impaired Users',
+        stack: ['Voice Recognition', 'TTS', 'Accessibility UI', 'AI Assistance'],
+        desc: [
+          'Developed an AI-powered ATM assistance system to improve accessibility and usability for visually impaired users',
+          'Integrated voice command recognition and text-to-speech (TTS) feedback mechanisms to enable seamless and hands-free ATM interactions',
+          'Implemented a Braille-enabled keypad to enhance physical accessibility and support inclusive user interaction',
+          'Designed an intuitive and user-friendly interface focused on accessibility, ease of navigation, and improved user experience'
+        ]
+      },
+      'agent': {
+        title: 'Enterprise Multi-Agent AI Assistant',
+        stack: ['LangGraph', 'vLLM', 'Qwen-7B', 'SQLite', 'REST APIs'],
+        desc: [
+          'Built a modular multi-agent AI system using LangGraph StateGraph with specialized agents for travel planning, wellness, music, and research tasks',
+          'Implemented persistent conversational memory using LangChain SQLChatMessageHistory with SQLite for multi-turn context retention',
+          'Designed an LLM-powered orchestration pipeline for intent classification and dynamic agent routing to improve query handling accuracy',
+          'Integrated multiple live REST APIs including OpenStreetMap, OSRM, OpenTripMap, Open-Meteo, and API Ninjas for real-time intelligent responses',
+          'Deployed Qwen/Qwen2.5-7B-Instruct models on a self-hosted GPU VM using vLLM with OpenAI-compatible endpoints',
+          'Developed a CLI-based session manager with conversation history tracking and session persistence using raw SQLite queries'
+        ]
+      },
+      'telecom': {
+        title: 'Telecom Root Cause Analysis Platform',
+        stack: ['Kafka', 'ClickHouse', 'MongoDB', 'Redis', 'Qdrant', 'FastAPI', 'LLMs'],
+        desc: [
+          'Engineered a real-time root cause analysis system that processes massive-scale telecom packet events',
+          'Layered LLM-powered reasoning on top of deterministic heuristics to automate complex network issue diagnosis',
+          'Integrated high-throughput pipelines using Kafka, ClickHouse, and Redis for low-latency event processing',
+          'Utilized Qdrant vector database and MongoDB for context storage and historical RCA retrieval'
+        ]
+      },
+      'asr': {
+        title: 'Hybrid ASR Correction Pipeline',
+        stack: ['T5', 'LoRA', 'Hugging Face', 'NLP', 'RapidFuzz', 'FastAPI'],
+        desc: [
+          'Designed a production-grade speech-correction pipeline for telecom voicebots to rectify ASR (Automatic Speech Recognition) errors',
+          'Combined a LoRA fine-tuned T5 model with deterministic NLP heuristics to correct domain-specific Hinglish transcription anomalies',
+          'Implemented RapidFuzz string matching for fast and robust intent recognition over noisy speech inputs',
+          'Achieved high transcription quality while maintaining strict inference latency constraints critical for voicebots'
+        ]
+      },
+      'rag': {
+        title: 'Retrieval-Augmented Generation (RAG) PDF Assistant',
+        stack: ['LangChain', 'FAISS', 'HuggingFace', 'Zephyr-7B', 'PyPDFLoader'],
+        desc: [
+          'Developed a GPU-optimized RAG-based question-answering system for PDF documents using LangChain, FAISS, and HuggingFace models',
+          'Implemented document ingestion and semantic chunking pipelines using PyPDFLoader and RecursiveCharacterTextSplitter for efficient retrieval',
+          'Built a vector search pipeline with BAAI/bge-small-en-v1.5 embeddings and FAISS similarity search for context-aware response generation',
+          'Deployed a 4-bit quantized Zephyr-7B LLM using BitsAndBytes and Transformers to enable efficient inference on NVIDIA T4 GPUs',
+          'Designed a custom RetrievalQA pipeline with prompt engineering, similarity threshold retrieval, and source-aware answer generation',
+          'Optimized memory and inference performance through GPU batching, quantization, and efficient retrieval configurations'
+        ]
+      }
+    };
+
+    const modal = document.getElementById('project-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalStack = document.getElementById('modal-stack');
+    const modalDesc = document.getElementById('modal-desc');
+
+    function openModal(id) {
+      const data = projectData[id];
+      if (!data) return;
+
+      modalTitle.textContent = data.title;
+
+      modalStack.innerHTML = '';
+      data.stack.forEach(tech => {
+        const span = document.createElement('span');
+        span.textContent = tech;
+        modalStack.appendChild(span);
+      });
+
+      modalDesc.innerHTML = '';
+      data.desc.forEach(point => {
+        const li = document.createElement('li');
+        li.textContent = point;
+        modalDesc.appendChild(li);
+      });
+
+      modal.classList.add('show');
+      cursor.classList.remove('active');
+      document.body.style.overflow = 'hidden'; // prevent scrolling
+    }
+
+    function closeModal() {
+      modal.classList.remove('show');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Close modal on outside click
+    window.onclick = function (event) {
+      if (event.target == modal) {
+        closeModal();
+      }
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', function (event) {
+      if (event.key === "Escape") {
+        closeModal();
+      }
+    });
+
+    // Theme Toggle Logic
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+
+    function setTheme(isLight) {
+      if (isLight) {
+        document.documentElement.setAttribute('data-theme', 'light');
+        themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+        localStorage.setItem('theme', 'dark');
+      }
+    }
+
+    if (localStorage.getItem('theme') === 'light') {
+      setTheme(true);
+    }
+    
+    themeToggle.addEventListener('click', () => {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      setTheme(!isLight);
+    });
+
+    // Node Interaction Logic
+    const nodeData = {
+      'router': {
+        title: 'Semantic Router',
+        desc: 'Classifies user intent and routes the query to the appropriate specialized agent (RAG, Vision, or Tools).'
+      },
+      'rag': {
+        title: 'Retrieval Agent (RAG)',
+        desc: 'Fetches semantic context from vector databases (Qdrant/FAISS) and injects knowledge into the prompt.'
+      },
+      'vision': {
+        title: 'Vision Processor',
+        desc: 'Analyzes visual inputs using VLMs to extract entities, OCR, and spatial context from images.'
+      },
+      'memory': {
+        title: 'Persistent Memory',
+        desc: 'Maintains conversational state across multi-turn interactions using SQLite and Redis for context retention.'
+      },
+      'response': {
+        title: 'Response Generator (vLLM)',
+        desc: 'Uses optimized GPU inference (Qwen/Llama) to synthesize all agent outputs into a final coherent response.'
+      }
+    };
+
+    const nodeInfoPanel = document.getElementById('node-info-panel');
+    const nodeTitle = document.getElementById('node-title');
+    const nodeDesc = document.getElementById('node-desc');
+    let nodeInfoTimeout;
+
+    function showNodeInfo(nodeId) {
+      const data = nodeData[nodeId];
+      if (!data) return;
+
+      nodeTitle.textContent = '> ' + data.title;
+      nodeDesc.textContent = data.desc;
+
+      clearTimeout(nodeInfoTimeout);
+      nodeInfoPanel.style.opacity = '1';
+      nodeInfoPanel.style.transform = 'translateY(0)';
+    }
+
+    function hideNodeInfo() {
+      nodeInfoTimeout = setTimeout(() => {
+        nodeInfoPanel.style.opacity = '0';
+        nodeInfoPanel.style.transform = 'translateY(10px)';
+      }, 200);
+    }
 
   </script>
 
