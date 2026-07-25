@@ -1943,10 +1943,13 @@
 
   </script>
 
-  <!-- Visitor tracker: fires silently on every page load -->
-  <!-- REPLACE THE URL BELOW with your actual Cloudflare Worker URL after deploying -->
-  <img src="https://portfolio-api.ssrajeev-sharma40.workers.dev/" width="1" height="1"
-    style="position:absolute;visibility:hidden;" alt="" />
+  <!-- Visitor tracker: Fires silently via JS to bypass Safari image tracker blocking -->
+  <script>
+    setTimeout(() => {
+      fetch("https://portfolio-api.ssrajeev-sharma40.workers.dev/")
+        .catch(() => {}); // silently ignore if blocked by adblocker
+    }, 1000); // 1 second delay so it doesn't slow down your page load at all
+  </script>
 
 </body>
 
