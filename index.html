@@ -1060,9 +1060,19 @@
         grid-template-columns: 1fr;
         text-align: center;
       }
-      .hero h1 { font-size: 42px; }
-      .hero .hero-meta { justify-content: center; }
-      .graph-panel { max-width: 100%; margin-top: 40px; }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .hero .hero-meta {
+        justify-content: center;
+      }
+
+      .graph-panel {
+        max-width: 100%;
+        margin-top: 40px;
+      }
 
       .about-grid {
         grid-template-columns: 1fr;
@@ -1087,38 +1097,91 @@
         padding: 16px 0;
         gap: 12px;
       }
-      
+
       nav ul {
         flex-wrap: wrap;
         justify-content: center;
         gap: 12px;
       }
-      
-      .logo { margin-bottom: 8px; }
-      #agent-logs { display: none !important; }
-      
+
+      .logo {
+        margin-bottom: 8px;
+      }
+
+      #agent-logs {
+        display: none !important;
+      }
+
       /* Disable custom cursor on touch devices to avoid issues */
-      #custom-cursor, #cursor-trail { display: none; }
-      .hover-target { cursor: pointer !important; }
+      #custom-cursor,
+      #cursor-trail {
+        display: none;
+      }
+
+      .hover-target {
+        cursor: pointer !important;
+      }
     }
 
     @media (max-width: 600px) {
-      .hero h1 { font-size: 32px; }
-      .hero .headline { font-size: 16px; }
-      section { padding: 60px 0; }
-      .section-title { font-size: 28px; }
-      .glow-card { padding: 20px; }
-      .modal-content { padding: 24px; width: 95%; max-height: 90vh; }
-      .tl-item { padding-left: 20px; }
-      .tl-dot { left: -6px; }
-      
-      nav ul { font-size: 11px; gap: 8px; }
-      .term-block { padding: 12px; font-size: 11px; }
-      .cta-row { justify-content: center; }
-      
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero .headline {
+        font-size: 16px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .glow-card {
+        padding: 20px;
+      }
+
+      .modal-content {
+        padding: 24px;
+        width: 95%;
+        max-height: 90vh;
+      }
+
+      .tl-item {
+        padding-left: 20px;
+      }
+
+      .tl-dot {
+        left: -6px;
+      }
+
+      nav ul {
+        font-size: 11px;
+        gap: 8px;
+      }
+
+      .term-block {
+        padding: 12px;
+        font-size: 11px;
+      }
+
+      .cta-row {
+        justify-content: center;
+      }
+
       /* Fix hero meta layout */
-      .hero-meta { flex-direction: column; align-items: center; gap: 12px; }
-      .hero-meta div { text-align: center; }
+      .hero-meta {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .hero-meta div {
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -1242,26 +1305,42 @@
           <line class="flow-line" x1="290" y1="140" x2="190" y2="230" stroke="rgba(14, 165, 233, 0.4)"
             stroke-width="1.5" />
 
-          <g class="node-pulse hover-target" style="cursor: none;" onmouseenter="showNodeInfo('router')" onmouseleave="hideNodeInfo()">
-            <circle cx="190" cy="60" r="26" fill="var(--svg-node-bg)" stroke="var(--accent)" filter="url(#glow)" stroke-width="1.5" pointer-events="all" />
-            <text x="190" y="64" text-anchor="middle" fill="var(--text)" font-size="10" font-family="JetBrains Mono" pointer-events="none">Router</text>
+          <g class="node-pulse hover-target" style="cursor: none;" onmouseenter="showNodeInfo('router')"
+            onmouseleave="hideNodeInfo()">
+            <circle cx="190" cy="60" r="26" fill="var(--svg-node-bg)" stroke="var(--accent)" filter="url(#glow)"
+              stroke-width="1.5" pointer-events="all" />
+            <text x="190" y="64" text-anchor="middle" fill="var(--text)" font-size="10" font-family="JetBrains Mono"
+              pointer-events="none">Router</text>
           </g>
-          <g class="node-pulse d2 hover-target" style="cursor: none;" onmouseenter="showNodeInfo('rag')" onmouseleave="hideNodeInfo()">
-            <circle cx="90" cy="140" r="24" fill="var(--svg-node-bg)" stroke="var(--green)" filter="url(#glow)" stroke-width="1.5" pointer-events="all" />
-            <text x="90" y="144" text-anchor="middle" fill="var(--text)" font-size="9.5" font-family="JetBrains Mono" pointer-events="none">RAG</text>
+          <g class="node-pulse d2 hover-target" style="cursor: none;" onmouseenter="showNodeInfo('rag')"
+            onmouseleave="hideNodeInfo()">
+            <circle cx="90" cy="140" r="24" fill="var(--svg-node-bg)" stroke="var(--green)" filter="url(#glow)"
+              stroke-width="1.5" pointer-events="all" />
+            <text x="90" y="144" text-anchor="middle" fill="var(--text)" font-size="9.5" font-family="JetBrains Mono"
+              pointer-events="none">RAG</text>
           </g>
-          <g class="node-pulse d3 hover-target" style="cursor: none;" onmouseenter="showNodeInfo('vision')" onmouseleave="hideNodeInfo()">
-            <circle cx="190" cy="140" r="24" fill="var(--svg-node-bg)" stroke="var(--amber)" filter="url(#glow)" stroke-width="1.5" pointer-events="all" />
-            <text x="190" y="144" text-anchor="middle" fill="var(--text)" font-size="9.5" font-family="JetBrains Mono" pointer-events="none">Vision</text>
+          <g class="node-pulse d3 hover-target" style="cursor: none;" onmouseenter="showNodeInfo('vision')"
+            onmouseleave="hideNodeInfo()">
+            <circle cx="190" cy="140" r="24" fill="var(--svg-node-bg)" stroke="var(--amber)" filter="url(#glow)"
+              stroke-width="1.5" pointer-events="all" />
+            <text x="190" y="144" text-anchor="middle" fill="var(--text)" font-size="9.5" font-family="JetBrains Mono"
+              pointer-events="none">Vision</text>
           </g>
-          <g class="node-pulse d4 hover-target" style="cursor: none;" onmouseenter="showNodeInfo('memory')" onmouseleave="hideNodeInfo()">
-            <circle cx="290" cy="140" r="24" fill="var(--svg-node-bg)" stroke="var(--accent)" filter="url(#glow)" stroke-width="1.5" pointer-events="all" />
-            <text x="290" y="144" text-anchor="middle" fill="var(--text)" font-size="9" font-family="JetBrains Mono" pointer-events="none">Memory</text>
+          <g class="node-pulse d4 hover-target" style="cursor: none;" onmouseenter="showNodeInfo('memory')"
+            onmouseleave="hideNodeInfo()">
+            <circle cx="290" cy="140" r="24" fill="var(--svg-node-bg)" stroke="var(--accent)" filter="url(#glow)"
+              stroke-width="1.5" pointer-events="all" />
+            <text x="290" y="144" text-anchor="middle" fill="var(--text)" font-size="9" font-family="JetBrains Mono"
+              pointer-events="none">Memory</text>
           </g>
-          <g class="node-pulse hover-target" style="cursor: none;" onmouseenter="showNodeInfo('response')" onmouseleave="hideNodeInfo()">
-            <circle cx="190" cy="230" r="28" fill="var(--svg-node-bg)" stroke="var(--text)" filter="url(#glow)" stroke-width="1.5" pointer-events="all" />
-            <text x="190" y="228" text-anchor="middle" fill="var(--text)" font-size="9.5" font-family="JetBrains Mono" pointer-events="none">Response</text>
-            <text x="190" y="240" text-anchor="middle" fill="var(--text-dim)" font-size="8" font-family="JetBrains Mono" pointer-events="none">vLLM</text>
+          <g class="node-pulse hover-target" style="cursor: none;" onmouseenter="showNodeInfo('response')"
+            onmouseleave="hideNodeInfo()">
+            <circle cx="190" cy="230" r="28" fill="var(--svg-node-bg)" stroke="var(--text)" filter="url(#glow)"
+              stroke-width="1.5" pointer-events="all" />
+            <text x="190" y="228" text-anchor="middle" fill="var(--text)" font-size="9.5" font-family="JetBrains Mono"
+              pointer-events="none">Response</text>
+            <text x="190" y="240" text-anchor="middle" fill="var(--text-dim)" font-size="8" font-family="JetBrains Mono"
+              pointer-events="none">vLLM</text>
           </g>
         </svg>
       </div>
@@ -1766,7 +1845,7 @@
 
       modalTitle.textContent = data.title;
       modalStack.innerHTML = '';
-      
+
       modalDesc.innerHTML = '';
       data.desc.forEach(point => {
         const li = document.createElement('li');
@@ -1808,7 +1887,7 @@
     if (localStorage.getItem('theme') === 'light') {
       setTheme(true);
     }
-    
+
     themeToggle.addEventListener('click', () => {
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       setTheme(!isLight);
@@ -1866,7 +1945,8 @@
 
   <!-- Visitor tracker: fires silently on every page load -->
   <!-- REPLACE THE URL BELOW with your actual Cloudflare Worker URL after deploying -->
-  <img src="https://portfolio-tracker.ssrajeev-sharma40.workers.dev/" width="1" height="1" style="position:absolute;visibility:hidden;" alt="" />
+  <img src="https://portfolio-api.ssrajeev-sharma40.workers.dev/" width="1" height="1"
+    style="position:absolute;visibility:hidden;" alt="" />
 
 </body>
 
